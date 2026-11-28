@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: CI only needs to read the repository.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Build and check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "24"
+
+      - name: Rebuild the pages from source
+        run: node scripts/build.mjs
+
+      # The HTML is generated and committed (ADR-0001). A stale page would publish old content.
+      - name: Committed HTML matches the source
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)" || { echo "Generated pages are stale: run 'node scripts/build.mjs' and commit the result"; exit 1; }
+
+      - name: Every internal link, asset and anchor resolves
+        run: node scripts/check.mjs

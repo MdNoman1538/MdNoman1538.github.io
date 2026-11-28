@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mdnoman1538.github.io/sitemap.xml

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Driven Development Learning – Md Abdullah Al Noman</title>
+<meta name="description" content="A public site that teaches the reasoning behind real projects built with an AI coding agent. Its records are imported from the project repositories, and the build fails on any gap.">
+<link rel="canonical" href="https://mdnoman1538.github.io/projects/learning-site.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI-Driven Development Learning – Md Abdullah Al Noman">
+<meta property="og:description" content="A public site that teaches the reasoning behind real projects built with an AI coding agent. Its records are imported from the project repositories, and the build fails on any gap.">
+<meta property="og:url" content="https://mdnoman1538.github.io/projects/learning-site.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-name" href="/">Md Abdullah Al Noman</a>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="/projects/">Projects</a></p>
+<h1>AI-Driven Development Learning</h1>
+<p class="lead">A public site that teaches the reasoning behind my projects: the architecture, the decisions and the trade-offs, and how they were built with an AI coding agent.</p>
+<dl class="facts">
+<dt>Built</dt><dd>November 2026</dd>
+<dt>Stack</dt><dd>Astro, Starlight, React, TypeScript, GitHub Actions</dd>
+<dt>Live</dt><dd><a href="https://mdnoman1538.github.io/ai-driven-development-learning/">mdnoman1538.github.io/ai-driven-development-learning</a></dd>
+<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/ai-driven-development-learning">github.com/MdNoman1538/ai-driven-development-learning</a></dd>
+</dl>
+
+<h2>How it stays accurate</h2>
+<figure class="diagram" id="ls-flow">
+<div class="diagram-scroll" tabindex="0" aria-label="AI-Driven Development Learning: how the site stays accurate (scrolls sideways on small screens)">
+<svg viewBox="0 0 1000 230" style="min-width:820px;max-width:1000px" role="img" aria-labelledby="ls-flow-t ls-flow-d" xmlns="http://www.w3.org/2000/svg">
+<title id="ls-flow-t">AI-Driven Development Learning: how the site stays accurate</title>
+<desc id="ls-flow-d">The sync script reads the public project repositories. It imports records such as ADRs, devlogs and status files unchanged, and generates facts such as dependencies and CI jobs. Together with the typed teaching layer, they go through a coverage check that fails on any gap, then the build, then GitHub Pages.</desc>
+<defs><marker id="ls-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="dg-edge"><path d="M180 113 L215 113" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M355 113 L390 43" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M355 113 L390 113" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M580 43 L615 99" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M580 113 L615 113" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M580 183 L615 127" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M765 113 L800 113" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-edge"><path d="M880 113 L905 113" marker-end="url(#ls-flow-arrow)"/></g>
+<g class="dg-node"><rect x="20" y="85" width="160" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="100" y="103.5">Public project</tspan><tspan x="100" y="122.5">repositories</tspan></text></g>
+<g class="dg-node"><rect x="215" y="85" width="140" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="285" y="113">npm run sync</tspan></text></g>
+<g class="dg-node"><rect x="390" y="15" width="190" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="485" y="33.5">Records: ADRs, devlogs,</tspan><tspan x="485" y="52.5">status (unchanged)</tspan></text></g>
+<g class="dg-node"><rect x="390" y="85" width="190" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="485" y="103.5">Facts: dependencies,</tspan><tspan x="485" y="122.5">CI jobs (generated)</tspan></text></g>
+<g class="dg-node"><rect x="390" y="155" width="190" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="485" y="173.5">Teaching layer:</tspan><tspan x="485" y="192.5">typed YAML, pages</tspan></text></g>
+<g class="dg-node gate"><rect x="615" y="85" width="150" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="690" y="103.5">Coverage check:</tspan><tspan x="690" y="122.5">fails on gaps</tspan></text></g>
+<g class="dg-node"><rect x="800" y="85" width="80" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="840" y="113">Build</tspan></text></g>
+<g class="dg-node"><rect x="905" y="85" width="80" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="945" y="103.5">GitHub</tspan><tspan x="945" y="122.5">Pages</tspan></text></g>
+</svg>
+</div>
+<figcaption>What is merged in a project is what gets taught. Nothing in the records or facts is typed by hand.</figcaption>
+</figure>
+<ul>
+<li>Records such as ADRs, devlogs, roadmaps and status files are imported unchanged from the projects' public repositories. To correct one, I fix the source project and sync again.</li>
+<li>Facts such as dependencies, CI jobs and history are generated, never typed by hand.</li>
+<li>The coverage check fails the build if a dependency has no tool card, an ADR has no decision card, or a link points at nothing.</li>
+<li>Code shown on the site is copied from the source, and the build checks it word for word.</li>
+<li>Only public repositories are used, and no personal data, local paths or secrets are published. The sync enforces part of this.</li>
+</ul>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/sources.config.json"><code>sources.config.json</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/.github/workflows/deploy.yml"><code>deploy.yml</code></a></p>
+
+<h2>Decisions</h2>
+<ol>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0001-static-site-astro-starlight.md">A static site built with Astro and Starlight, interactive only where it teaches</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0002-imported-records-and-typed-teaching-layer.md">Two layers: imported records and a typed teaching layer</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0003-coverage-check-fails-the-build.md">The build fails when an explanation is missing</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0004-public-content-rules.md">Public content rules, enforced by the sync</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0005-pick-first-then-reveal.md">Pick first, then reveal</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0006-scoped-projects-and-combined-knowledge.md">Scoped projects and a separate combined-knowledge area</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0007-code-level-teaching-verified-against-source.md">Code-level teaching, read from the code and verified against it</a></li>
+<li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0008-stage-aligned-learning-paths.md">Learning aligned with each project's development stages</a></li>
+</ol>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<ul class="footer-links">
+<li><a href="https://github.com/MdNoman1538">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+</ul>
+<p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
+</div>
+</footer>
+</body>
+</html>

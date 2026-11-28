@@ -1,0 +1,29 @@
+# CLAUDE.md
+
+Rules for AI coding agents working on this portfolio site. Humans: see [README.md](README.md).
+
+## What this is
+
+A static portfolio at https://mdnoman1538.github.io/. Pages are generated from `src/` by `scripts/build.mjs`, and the generated HTML is committed and served by GitHub Pages from `main`. Decisions: [docs/decisions/](docs/decisions/).
+
+## Content rules (ADR-0002)
+
+1. **Facts only from evidence.** Every claim about a project comes from that project's public repository (README, `docs/project-status.md`, ADRs, CI files) or from the owner. Link it with `evidence()` from `src/layout.mjs`. Never round numbers up, and never invent results.
+2. **Public content only.** No phone number, no email address, no local paths, no secrets.
+3. **FarmAI is an internal Chembiotech product.** Describe it only at the level of the owner's CV: purpose, role, stack and a simplified overview. No internal documents or diagrams.
+4. **Plain, human language.** First person, short sentences, no buzzwords, American spelling.
+
+## Workflow rules
+
+- Edit `src/`, never the generated HTML. Run `node scripts/build.mjs` and `node scripts/check.mjs` before every commit.
+- GitHub Flow, as in the owner's other projects: branches named `<type>/<short-description>`, Conventional Commits with a `Changes:` section, a pull request with green CI, and the owner reads every diff before merging. Never commit to `main`; the only exception was the first version, because an empty repository has no base for a pull request.
+- Ask the owner before pushing, opening or merging pull requests, or changing GitHub settings.
+- Record significant decisions as ADRs in `docs/decisions/` and add a devlog entry in `docs/devlog/` for each working session.
+
+## Commands
+
+```bash
+node scripts/build.mjs        # regenerate the HTML
+node scripts/check.mjs        # links, assets, anchors, one h1 per page
+python3 -m http.server 8000   # preview
+```

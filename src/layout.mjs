@@ -1,0 +1,94 @@
+// Shared page frame, site constants and small helpers used by every page in src/pages/.
+
+export const SITE = {
+  name: 'Md Abdullah Al Noman',
+  url: 'https://mdnoman1538.github.io',
+  github: 'https://github.com/MdNoman1538',
+  linkedin: 'https://www.linkedin.com/in/md-abdulllah-al-noman/',
+  source: 'https://github.com/MdNoman1538/MdNoman1538.github.io',
+};
+
+export const REPO = {
+  pv: 'https://github.com/MdNoman1538/projectViewer',
+  rr: 'https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence',
+  ls: 'https://github.com/MdNoman1538/ai-driven-development-learning',
+  pw: 'https://github.com/MdNoman1538/pr-world',
+};
+
+// Live, hosted versions. null = not confirmed yet: the link is left out, never guessed.
+export const LIVE = {
+  ls: 'https://mdnoman1538.github.io/ai-driven-development-learning/',
+  rrDashboard: null, // Streamlit Community Cloud
+  rrApi: null, // Vercel, deploy/vercel; link to /docs
+  pw: null, // Vercel, showcase/ (the finished 12-PR run, read-only)
+  pv: null, // Vercel, demo/ (read-only snapshot)
+};
+
+// " · <a>label</a>" when the live link exists, else nothing.
+export const live = (href, label = 'Live demo') => (href ? ` · <a href="${href}">${label}</a>` : '');
+
+// Link to a file on a project's main branch.
+export const file = (repo, path) => `${REPO[repo]}/blob/main/${path}`;
+// Link to a folder on a project's main branch.
+export const tree = (repo, path) => `${REPO[repo]}/tree/main/${path}`;
+// Link to a commit.
+export const commit = (repo, sha) => `${REPO[repo]}/commit/${sha}`;
+
+// The line under a claim that links to the files it rests on.
+export function evidence(...items) {
+  const links = items.map(([label, href]) => `<a href="${href}"><code>${label}</code></a>`);
+  return `<p class="evidence">Evidence: ${links.join(', ')}</p>`;
+}
+
+const NAV = [
+  { href: '/how-i-work.html', label: 'How I work' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/experience.html', label: 'Experience' },
+];
+
+export function layout({ path, title, description, body }) {
+  const section = path.startsWith('/projects/') ? '/projects/' : path;
+  const nav = NAV.map(
+    (n) => `<li><a href="${n.href}"${n.href === section ? ' aria-current="page"' : ''}>${n.label}</a></li>`,
+  ).join('');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${SITE.url}${path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${SITE.url}${path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-name" href="/">${SITE.name}</a>
+<nav aria-label="Main"><ul>${nav}</ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+${body.trim()}
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>${SITE.name}, software engineer in Oulu, Finland.</p>
+<ul class="footer-links">
+<li><a href="${SITE.github}">GitHub</a></li>
+<li><a href="${SITE.linkedin}">LinkedIn</a></li>
+</ul>
+<p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="${SITE.source}">Source of this site</a>.</p>
+</div>
+</footer>
+</body>
+</html>
+`;
+}

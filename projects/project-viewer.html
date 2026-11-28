@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>projectViewer – Md Abdullah Al Noman</title>
+<meta name="description" content="A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.">
+<link rel="canonical" href="https://mdnoman1538.github.io/projects/project-viewer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="projectViewer – Md Abdullah Al Noman">
+<meta property="og:description" content="A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.">
+<meta property="og:url" content="https://mdnoman1538.github.io/projects/project-viewer.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-name" href="/">Md Abdullah Al Noman</a>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="/projects/">Projects</a></p>
+<h1>projectViewer</h1>
+<p class="lead">A live, explorable map of a Python codebase that shows what every change touches, whether I wrote the code or an AI agent did.</p>
+<dl class="facts">
+<dt>Built</dt><dd>November 2026, version 0.2.0</dd>
+<dt>Stack</dt><dd>Python 3.12, React, deck.gl, Vite, uv</dd>
+<dt>Scope</dt><dd>Python projects for now; other languages are planned</dd>
+<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/projectViewer">github.com/MdNoman1538/projectViewer</a></dd>
+
+<dt>Hosting</dt><dd>The tool runs on your own machine. The demo is a static export (<a href="https://github.com/MdNoman1538/projectViewer/blob/main/src/projectviewer/export.py"><code>export.py</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/demo/README.md"><code>demo/</code></a>) served by Vercel</dd>
+</dl>
+
+<h2>What it does</h2>
+<ul>
+<li>Shows the architecture: folders as blocks, one level at a time, sized by how many functions they hold, with the calls, API endpoints, database tables and tests that link them.</li>
+<li>Shows the impact of a change, for uncommitted work or any commit: what changed in red, what moved in purple, and what it affects in orange. A text diff only shows the red part.</li>
+<li>Shows the reason: a Changes: section in the commit message puts a note on each changed function.</li>
+<li>Follows the AI: with the Claude Code plugin installed, a live feed shows every file the agent edits, and the map flies to it.</li>
+</ul>
+
+<h2>Architecture</h2>
+<figure class="diagram" id="pv-architecture">
+<div class="diagram-scroll" tabindex="0" aria-label="projectViewer architecture (scrolls sideways on small screens)">
+<svg viewBox="0 0 1000 350" style="min-width:760px;max-width:1000px" role="img" aria-labelledby="pv-architecture-t pv-architecture-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pv-architecture-t">projectViewer architecture</title>
+<desc id="pv-architecture-d">Three sources feed a local server. Source files go through pass 1 (facts from each file, cached per file) and pass 2 (links across files) to become a world. Git commits and the working copy become change sets with Changes: notes. A Claude Code hook sends edits, prompts and stops as an activity feed. The local server on 127.0.0.1 serves all of it to a 2.5D city map in the browser.</desc>
+<defs><marker id="pv-architecture-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="dg-edge"><path d="M190 50 L230 50" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-edge dashed"><path d="M320 78 L320 98" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-edge"><path d="M410 50 L450 50" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-edge"><path d="M620 50 L660 50" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-edge"><path d="M190 180 L230 180" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-edge"><path d="M410 180 L660 180" marker-end="url(#pv-architecture-arrow)"/><rect class="dg-label-bg" x="509" y="159" width="52" height="18" rx="3"/><text x="535" y="168" dominant-baseline="middle" text-anchor="middle">impact</text></g>
+<g class="dg-edge"><path d="M190 300 L660 300" marker-end="url(#pv-architecture-arrow)"/><rect class="dg-label-bg" x="357" y="279" width="136" height="18" rx="3"/><text x="425" y="288" dominant-baseline="middle" text-anchor="middle">live activity feed</text></g>
+<g class="dg-edge"><path d="M810 180 L850 180" marker-end="url(#pv-architecture-arrow)"/></g>
+<g class="dg-node"><rect x="20" y="22" width="170" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="105" y="40.5">Python project</tspan><tspan x="105" y="59.5">source files</tspan></text></g>
+<g class="dg-node"><rect x="230" y="22" width="180" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="320" y="40.5">Pass 1: facts</tspan><tspan x="320" y="59.5">from each file</tspan></text></g>
+<g class="dg-node muted"><rect x="230" y="98" width="180" height="34" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="320" y="115">Per-file cache</tspan></text></g>
+<g class="dg-node"><rect x="450" y="22" width="170" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="535" y="40.5">Pass 2: links</tspan><tspan x="535" y="59.5">across files</tspan></text></g>
+<g class="dg-node"><rect x="20" y="152" width="170" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="105" y="170.5">Git: commits and</tspan><tspan x="105" y="189.5">working copy</tspan></text></g>
+<g class="dg-node"><rect x="230" y="152" width="180" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="320" y="170.5">Change sets and</tspan><tspan x="320" y="189.5">Changes: notes</tspan></text></g>
+<g class="dg-node"><rect x="20" y="272" width="170" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="105" y="290.5">Claude Code hook:</tspan><tspan x="105" y="309.5">edits, prompts, stops</tspan></text></g>
+<g class="dg-node strong"><rect x="660" y="22" width="150" height="306" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="735" y="165.5">Local server</tspan><tspan x="735" y="184.5">on 127.0.0.1</tspan></text></g>
+<g class="dg-node"><rect x="850" y="152" width="130" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="915" y="170.5">Viewer:</tspan><tspan x="915" y="189.5">2.5D city map</tspan></text></g>
+</svg>
+</div>
+<figcaption>Recording is deterministic: events come from git, a file watcher and Claude Code hooks, never from an LLM. Every link in the world carries a certainty: proven, inferred or pattern.</figcaption>
+</figure>
+
+<h2>Built for work with an AI agent</h2>
+<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer; it prints nothing and always succeeds, so it can never slow down or block the agent.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin"><code>plugin/</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></p>
+
+<h2>Decisions</h2>
+<ol>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0001-local-subscription-service.md">A local background service that projects subscribe to; recording is deterministic</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0002-world-format.md">A language-neutral world format with honest link certainty</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0003-incremental-cached-analysis.md">Two-pass analysis with a content-addressed per-file cache</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0004-development-workflow.md">GitHub Flow, small PRs, test-first fixes, human review of AI-written code</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0005-viewer-nested-treemap-city.md">A new viewer: a nested treemap shown as a 2.5D city</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0006-folder-levels-sized-by-functions.md">One folder level at a time; blocks sized by number of functions</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0007-merge-commits-keep-change-notes.md">Merge commits, so per-commit change notes survive</a></li>
+<li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0008-agent-ready-distribution.md">Agent-ready distribution: a Claude Code plugin, one-command setup, a packaged viewer</a></li>
+</ol>
+
+<h2>Measured, not guessed</h2>
+<p>Timings from an Apple M3 (8 cores) with Python 3.12, best of several runs.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col" class="num">Time</th></tr></thead>
+<tbody>
+<tr><td>projectViewer itself (10 files), no cache</td><td class="num">45 ms</td></tr>
+<tr><td>projectViewer itself, warm cache</td><td class="num">18 ms</td></tr>
+<tr><td>pandas source (1,440 files, 30,954 functions), serial, no cache</td><td class="num">11.9 s</td></tr>
+<tr><td>pandas, parallel with 8 workers, no cache</td><td class="num">4.3 s</td></tr>
+<tr><td>pandas, warm cache</td><td class="num">1.6 s</td></tr>
+<tr><td>pandas, one file edited</td><td class="num">1.65 s</td></tr>
+</tbody>
+</table>
+</div>
+<p>On a real private project checked by hand, it found 13 of 13 known links, each with a sensible certainty label.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/project-status.md"><code>project-status.md</code></a></p>
+
+<h2>How it was built</h2>
+<p>36 commits in two days, merged through seven pull requests, each with green CI. Eight ADRs, a devlog, 74 Python tests and 18 viewer tests. CI checks lint, formatting, the lock file, the tests, and that the viewer bundled into the Python package matches its source.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml"><code>ci.yml</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></p>
+
+<h2>Honest limits</h2>
+<ul>
+<li>Only Python is analyzed. Projects in other languages get live changes and the activity feed, but an almost empty map.</li>
+<li>The full pandas map is 31 MB of JSON, too much for the browser at once. Compressed transport and on-demand loading are planned.</li>
+<li>Linking re-runs over the whole project, about 0.9 s on pandas. Keeping facts in memory in a background service is planned.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<ul class="footer-links">
+<li><a href="https://github.com/MdNoman1538">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+</ul>
+<p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
+</div>
+</footer>
+</body>
+</html>

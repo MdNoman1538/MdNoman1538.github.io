@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmAI – Md Abdullah Al Noman</title>
+<meta name="description" content="IoT monitoring and alerting for fish and poultry farms at Chembiotech, where I am the system architect. A high-level view.">
+<link rel="canonical" href="https://mdnoman1538.github.io/projects/farmai.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FarmAI – Md Abdullah Al Noman">
+<meta property="og:description" content="IoT monitoring and alerting for fish and poultry farms at Chembiotech, where I am the system architect. A high-level view.">
+<meta property="og:url" content="https://mdnoman1538.github.io/projects/farmai.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-name" href="/">Md Abdullah Al Noman</a>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="/projects/">Projects</a></p>
+<h1>FarmAI</h1>
+<p class="lead">IoT monitoring and alerting for fish and poultry farms, built at Chembiotech, where I'm the system architect. FarmAI is an internal product, so this page stays at a high level.</p>
+<dl class="facts">
+<dt>Role</dt><dd>Software Architect and Developer, 2026 to present</dd>
+<dt>Stack</dt><dd>.NET 10, ASP.NET Core, PostgreSQL and TimescaleDB, RabbitMQ with MassTransit, React and TypeScript, Kubernetes</dd>
+</dl>
+
+<h2>What it does</h2>
+<ul>
+<li>Turns sensor readings into alerts that reach farm staff within 60 seconds.</li>
+<li>Escalates across mobile push, WhatsApp, SMS and voice calls, with a fallback that still works when the server is down.</li>
+<li>In poultry houses, an edge gateway analyzes standard and thermal camera video on site, so flock movement and heat become ordinary readings on the same alert path.</li>
+</ul>
+
+<h2>Architecture at a glance</h2>
+<figure class="diagram" id="farmai-glance">
+<div class="diagram-scroll" tabindex="0" aria-label="FarmAI at a glance (simplified) (scrolls sideways on small screens)">
+<svg viewBox="0 0 1000 290" style="min-width:800px;max-width:1000px" role="img" aria-labelledby="farmai-glance-t farmai-glance-d" xmlns="http://www.w3.org/2000/svg">
+<title id="farmai-glance-t">FarmAI at a glance (simplified)</title>
+<desc id="farmai-glance-d">Sensors, devices and the poultry house gateway send readings over MQTT to RabbitMQ. The ingestion host stores them in PostgreSQL with TimescaleDB, the evaluation host applies the rules, and the notification host alerts farm staff by push, WhatsApp, SMS and voice call. The API and web host and the jobs host complete the five hosts.</desc>
+<defs><marker id="farmai-glance-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="dg-edge"><path d="M180 68 L215 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M180 178 L215 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M345 123 L380 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M500 123 L535 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M655 123 L690 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M815 123 L835 123" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M440 151 L440 215" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M595 151 L595 215" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-edge"><path d="M690 240 L655 240" marker-end="url(#farmai-glance-arrow)"/></g>
+<g class="dg-node"><rect x="20" y="40" width="160" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="100" y="58.5">Sensors and</tspan><tspan x="100" y="77.5">devices</tspan></text></g>
+<g class="dg-node"><rect x="20" y="150" width="160" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="100" y="168.5">Poultry house</tspan><tspan x="100" y="187.5">gateway: video</tspan></text></g>
+<g class="dg-node"><rect x="215" y="95" width="130" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="280" y="113.5">RabbitMQ</tspan><tspan x="280" y="132.5">(MQTT)</tspan></text></g>
+<g class="dg-node"><rect x="380" y="95" width="120" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="440" y="123">Ingestion</tspan></text></g>
+<g class="dg-node"><rect x="535" y="95" width="120" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="595" y="113.5">Evaluation:</tspan><tspan x="595" y="132.5">rules</tspan></text></g>
+<g class="dg-node"><rect x="690" y="95" width="125" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="752.5" y="123">Notification</tspan></text></g>
+<g class="dg-node strong"><rect x="835" y="85" width="150" height="76" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="910" y="104">Farm staff:</tspan><tspan x="910" y="123">push, WhatsApp,</tspan><tspan x="910" y="142">SMS, voice</tspan></text></g>
+<g class="dg-node"><rect x="380" y="215" width="275" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="517.5" y="240">PostgreSQL and TimescaleDB</tspan></text></g>
+<g class="dg-node"><rect x="690" y="215" width="125" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="752.5" y="240">API and web</tspan></text></g>
+<g class="dg-node"><rect x="835" y="215" width="150" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="910" y="240">Jobs</tspan></text></g>
+</svg>
+</div>
+<figcaption>Simplified. One .NET 10 codebase, organized as a modular monolith and deployed as five hosts: API and web, ingestion, evaluation, notification, and jobs.</figcaption>
+</figure>
+
+<h2>Delivery and testing, as designed</h2>
+<ul>
+<li>GitHub Actions builds, tests, scans and signs every change; Argo CD deploys it from Git with Helm on Kubernetes.</li>
+<li>.NET Aspire for local development.</li>
+<li>Architecture tests in CI keep the module boundaries in place.</li>
+<li>Unit, integration and end-to-end tests with xUnit, Testcontainers and Playwright.</li>
+</ul>
+
+<h2>My part</h2>
+<ul>
+<li>I lead the architecture and wrote the versioned architecture and technology specification, with 41 C4, UML and data-model diagrams. It is the reference for the developers and for Claude.</li>
+<li>I'm responsible for the codebase, the test suite, automated testing and product releases.</li>
+</ul>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<ul class="footer-links">
+<li><a href="https://github.com/MdNoman1538">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+</ul>
+<p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
+</div>
+</footer>
+</body>
+</html>
