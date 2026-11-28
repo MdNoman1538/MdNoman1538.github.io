@@ -10,3 +10,11 @@ The projects now have hosted versions, so the site links to them.
   `export.py` and `demo/` (projectViewer). I checked that each file exists on GitHub (HTTP 200).
 - The projectViewer demo shows the owner's own public repositories. That was the owner's choice,
   recorded in projectViewer's CLAUDE.md.
+
+## Two links confirmed
+
+The Vercel project names come from the deployment statuses on GitHub. Their default addresses
+returned 200 with the right page and data: https://projectviewer-demo.vercel.app/ (its project list
+is Finland-Road-Risk-Intelligence, projectViewer and bookshop) and https://pr-world-showcase.vercel.app/
+(`data/index.json` 200). Still `null`: the Road Risk API (its Vercel project is named `vercel`, so the
+address can't be predicted) and the Streamlit dashboard.
