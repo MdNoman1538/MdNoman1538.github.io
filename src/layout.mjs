@@ -20,8 +20,8 @@ export const LIVE = {
   ls: 'https://mdnoman1538.github.io/ai-driven-development-learning/',
   rrDashboard: null, // Streamlit Community Cloud
   rrApi: null, // Vercel, deploy/vercel; link to /docs
-  pw: null, // Vercel, showcase/ (the finished 12-PR run, read-only)
-  pv: null, // Vercel, demo/ (read-only snapshot)
+  pw: 'https://pr-world-showcase.vercel.app/', // Vercel, showcase/ (the finished 12-PR run, read-only)
+  pv: 'https://projectviewer-demo.vercel.app/', // Vercel, demo/ (read-only snapshot)
 };
 
 // " · <a>label</a>" when the live link exists, else nothing.
