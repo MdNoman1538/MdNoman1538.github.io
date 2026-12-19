@@ -67,9 +67,9 @@ const rules = [
 export default {
   path: '/projects/pr-world.html',
   out: 'projects/pr-world.html',
-  title: 'PR World: Seeing Is Believing – Md Abdullah Al Noman',
+  title: 'PR World: Seeing Is Believing | Md Abdullah Al Noman',
   description:
-    'Junction 2026, Tieto challenge "Earned Trust in AI Code": an evidence-first reviewer for pull requests written by AI agents. The AI reviews; a named person decides.',
+    'Junction 2026, Tieto challenge "Earned Trust in AI Code": a reviewer for pull requests written by AI agents. Every finding must cite a real line. The AI reviews, and a named person decides.',
   body: `
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>PR World: Seeing Is Believing</h1>
@@ -77,7 +77,7 @@ export default {
 <dl class="facts">
 <dt>Built</dt><dd>November 2026, in 48 hours at the Junction hackathon</dd>
 <dt>Challenge</dt><dd>Tieto, "Earned Trust in AI Code"</dd>
-<dt>Stack</dt><dd>Python, FastAPI, Gemini by default with OpenAI, Anthropic or local models per role, SQLite; a C# and .NET 8 test bank; a custom 2.5D viewer</dd>
+<dt>Stack</dt><dd>Python, FastAPI and SQLite. Gemini by default, with OpenAI, Anthropic or local models per role. A C# and .NET 8 test bank. A custom 2.5D viewer.</dd>
 <dt>Code</dt><dd><a href="${REPO.pw}">github.com/MdNoman1538/pr-world</a></dd>
 ${LIVE.pw ? `<dt>Live</dt><dd><a href="${LIVE.pw}">The finished 12-PR run</a>, read-only</dd>` : ''}
 <dt>Hosting</dt><dd>A static showcase of the finished run on Vercel (<a href="${file('pw', 'showcase/README.md')}"><code>showcase/</code></a>), no backend</dd>
@@ -107,7 +107,7 @@ ${prs.map(([id, type, what]) => `<tr><td>${id}</td><td>${type}</td><td>${what}</
 <p>Hidden defects were planted in eight of the pull requests. PR-3, PR-6, PR-9 and PR-11 are clean on purpose, to measure false alarms.</p>
 ${evidence(['world-v5/README.md', file('pw', 'world-v5/README.md')])}
 
-<h2>Control without losing the rules</h2>
+<h2>What a team can configure</h2>
 <ul>
 <li>Review coverage is Full, Essential or Custom per risk tier. A check that is switched off shows as "Not checked", never as passed.</li>
 <li>Each reviewer role can use its own model, with a budget cap and areas that stay on local models only.</li>
@@ -115,10 +115,10 @@ ${evidence(['world-v5/README.md', file('pw', 'world-v5/README.md')])}
 </ul>
 ${evidence(['ai-reviewer/MANUAL.md', file('pw', 'ai-reviewer/MANUAL.md')])}
 
-<h2>Honest limits</h2>
+<h2>Limits</h2>
 <ul>
 <li>All agents use the same Gemini model unless configured otherwise, and the app warns when reviewer roles share one model.</li>
-<li>Calibration on 12 pull requests shows the method, not a result. The confidence number is labelled uncalibrated.</li>
+<li>Calibration on 12 pull requests shows the method, not a result. The confidence number is labeled uncalibrated.</li>
 </ul>
 `,
 };

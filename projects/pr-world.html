@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PR World: Seeing Is Believing – Md Abdullah Al Noman</title>
-<meta name="description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": an evidence-first reviewer for pull requests written by AI agents. The AI reviews; a named person decides.">
+<meta name="color-scheme" content="light dark">
+<title>PR World: Seeing Is Believing | Md Abdullah Al Noman</title>
+<meta name="description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": a reviewer for pull requests written by AI agents. Every finding must cite a real line. The AI reviews, and a named person decides.">
 <link rel="canonical" href="https://mdnoman1538.github.io/projects/pr-world.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PR World: Seeing Is Believing – Md Abdullah Al Noman">
-<meta property="og:description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": an evidence-first reviewer for pull requests written by AI agents. The AI reviews; a named person decides.">
+<meta property="og:title" content="PR World: Seeing Is Believing | Md Abdullah Al Noman">
+<meta property="og:description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": a reviewer for pull requests written by AI agents. Every finding must cite a real line. The AI reviews, and a named person decides.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/pr-world.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,7 +20,7 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
@@ -29,7 +30,7 @@
 <dl class="facts">
 <dt>Built</dt><dd>November 2026, in 48 hours at the Junction hackathon</dd>
 <dt>Challenge</dt><dd>Tieto, "Earned Trust in AI Code"</dd>
-<dt>Stack</dt><dd>Python, FastAPI, Gemini by default with OpenAI, Anthropic or local models per role, SQLite; a C# and .NET 8 test bank; a custom 2.5D viewer</dd>
+<dt>Stack</dt><dd>Python, FastAPI and SQLite. Gemini by default, with OpenAI, Anthropic or local models per role. A C# and .NET 8 test bank. A custom 2.5D viewer.</dd>
 <dt>Code</dt><dd><a href="https://github.com/MdNoman1538/pr-world">github.com/MdNoman1538/pr-world</a></dd>
 <dt>Live</dt><dd><a href="https://pr-world-showcase.vercel.app/">The finished 12-PR run</a>, read-only</dd>
 <dt>Hosting</dt><dd>A static showcase of the finished run on Vercel (<a href="https://github.com/MdNoman1538/pr-world/blob/main/showcase/README.md"><code>showcase/</code></a>), no backend</dd>
@@ -107,7 +108,7 @@
 <p>Hidden defects were planted in eight of the pull requests. PR-3, PR-6, PR-9 and PR-11 are clean on purpose, to measure false alarms.</p>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/README.md"><code>world-v5/README.md</code></a></p>
 
-<h2>Control without losing the rules</h2>
+<h2>What a team can configure</h2>
 <ul>
 <li>Review coverage is Full, Essential or Custom per risk tier. A check that is switched off shows as "Not checked", never as passed.</li>
 <li>Each reviewer role can use its own model, with a budget cap and areas that stay on local models only.</li>
@@ -115,18 +116,22 @@
 </ul>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/ai-reviewer/MANUAL.md"><code>ai-reviewer/MANUAL.md</code></a></p>
 
-<h2>Honest limits</h2>
+<h2>Limits</h2>
 <ul>
 <li>All agents use the same Gemini model unless configured otherwise, and the app warns when reviewer roles share one model.</li>
-<li>Calibration on 12 pull requests shows the method, not a result. The confidence number is labelled uncalibrated.</li>
+<li>Calibration on 12 pull requests shows the method, not a result. The confidence number is labeled uncalibrated.</li>
 </ul>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<div>
+<p class="footer-name">Md Abdullah Al Noman</p>
+<p>Software engineer in Oulu, Finland.</p>
+</div>
 <ul class="footer-links">
 <li><a href="https://github.com/MdNoman1538">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+<li><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">AI build playbook</a></li>
 </ul>
 <p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
 </div>

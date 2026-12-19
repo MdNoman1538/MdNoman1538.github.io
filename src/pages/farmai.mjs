@@ -38,7 +38,7 @@ const glance = diagram({
 export default {
   path: '/projects/farmai.html',
   out: 'projects/farmai.html',
-  title: 'FarmAI – Md Abdullah Al Noman',
+  title: 'FarmAI | Md Abdullah Al Noman',
   description:
     'IoT monitoring and alerting for fish and poultry farms at Chembiotech, where I am the system architect. A high-level view.',
   body: `
@@ -62,7 +62,7 @@ ${glance}
 
 <h2>Delivery and testing, as designed</h2>
 <ul>
-<li>GitHub Actions builds, tests, scans and signs every change; Argo CD deploys it from Git with Helm on Kubernetes.</li>
+<li>GitHub Actions builds, tests, scans and signs every change. Argo CD deploys it from Git with Helm on Kubernetes.</li>
 <li>.NET Aspire for local development.</li>
 <li>Architecture tests in CI keep the module boundaries in place.</li>
 <li>Unit, integration and end-to-end tests with xUnit, Testcontainers and Playwright.</li>

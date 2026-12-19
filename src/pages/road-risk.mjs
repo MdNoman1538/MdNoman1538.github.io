@@ -52,7 +52,7 @@ const target = diagram({
     { from: 'policy', to: 'driver' },
     { from: 'policy:bottom', to: 'llm:top', kind: 'dashed' },
   ],
-  caption: 'From Phase 5 onward. Scoring and alerting are deterministic or calibrated statistical code; the LLM never sits on this path (ADR-0001).',
+  caption: 'From Phase 5 onward. Scoring and alerting are deterministic or calibrated statistical code. The LLM never sits on this path (ADR-0001).',
 });
 
 const adrs = [
@@ -71,7 +71,7 @@ const phases = [
   ['Data foundation v2', 'Every crash has a road-segment ID.'],
   ['Statistical risk baseline', 'Risk per corner in the dark and on ice, with confidence intervals.'],
   ['Real-time context service', 'Current conditions for any point in under 100 ms.'],
-  ['ML conditional risk model', 'Beats the Phase 2 baseline on held-out years; inference under 10 ms.'],
+  ['ML conditional risk model', 'Beats the Phase 2 baseline on held-out years, with inference under 10 ms.'],
   ['Road-ahead and alert engine', 'Replayed drives meet the targets for latency, alerts per 100 km and false alarms.'],
   ['LLM layer, no fine-tuning', '"Why did you warn me?" answered correctly, with citations.'],
   ['Fine-tuning a small LLM', 'Matches the larger model on the task evals at a fraction of the latency.'],
@@ -83,7 +83,7 @@ const phases = [
 export default {
   path: '/projects/road-risk.html',
   out: 'projects/road-risk.html',
-  title: 'Finland Road Risk Intelligence – Md Abdullah Al Noman',
+  title: 'Finland Road Risk Intelligence | Md Abdullah Al Noman',
   description:
     'Twelve years of Finnish road crashes in a spatial DuckDB database, a risk API and a bilingual map dashboard, being rebuilt into an offline in-car risk alert system.',
   body: `
@@ -91,7 +91,7 @@ export default {
 <h1>Finland Road Risk Intelligence</h1>
 <p class="lead">Twelve years of Finnish road crashes in a spatial database, with a risk API and a map dashboard in Finnish and English. I'm now rebuilding it, phase by phase, into an offline road-risk alert system that runs in the car.</p>
 <dl class="facts">
-<dt>Built</dt><dd>November 2026; Phase 0 in progress</dd>
+<dt>Built</dt><dd>November 2026. Phase 0 is in progress.</dd>
 <dt>Stack</dt><dd>Python 3.12, DuckDB with the spatial extension, FastAPI, Streamlit and Folium, uv</dd>
 <dt>Data</dt><dd>Väylävirasto open crash data, CC BY 4.0</dd>
 <dt>Code</dt><dd><a href="${REPO.rr}">github.com/MdNoman1538/Finland-Road-Risk-Intelligence</a></dd>
@@ -113,7 +113,7 @@ ${evidence(['project-status.md', file('rr', 'docs/project-status.md')], ['CLAUDE
 ${today}
 
 <h2>Where it is going</h2>
-<p>Counting crashes in a circle is not risk. The next phases estimate risk per road segment, relative to traffic, and conditioned on the lighting, surface and weather right now. The car will use precomputed risk tiles in memory rather than live database queries (ADR-0003).</p>
+<p>Counting crashes inside a radius does not measure risk. The next phases estimate risk per road segment, relative to traffic, and conditioned on the lighting, surface and weather right now. The car will use precomputed risk tiles in memory rather than live database queries (ADR-0003).</p>
 ${target}
 
 <h2>Roadmap</h2>

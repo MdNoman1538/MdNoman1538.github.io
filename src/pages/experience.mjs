@@ -1,9 +1,9 @@
 export default {
   path: '/experience.html',
   out: 'experience.html',
-  title: 'Experience – Md Abdullah Al Noman',
+  title: 'Experience | Md Abdullah Al Noman',
   description:
-    'System architect at Chembiotech; about five years of C#, .NET and Oracle PL/SQL in core banking at LEADS; M.Sc. in Computer Science and Engineering from the University of Oulu.',
+    'System architect at Chembiotech. About five years of C#, .NET and Oracle PL/SQL in core banking at LEADS. M.Sc. in Computer Science and Engineering from the University of Oulu.',
   body: `
 <h1>Experience</h1>
 <p class="lead">About five years of C#, .NET and Oracle PL/SQL in core banking, an M.Sc. in Finland, and now architecture and AI-driven development.</p>
@@ -16,7 +16,7 @@ export default {
 <p class="org">Chembiotech Ltd., remote</p>
 <ul>
 <li>Lead the architecture of FarmAI, an IoT monitoring and alerting platform for fish and poultry farms: a .NET 10 modular monolith deployed as five hosts, with PostgreSQL and TimescaleDB, RabbitMQ with MassTransit, and a React and TypeScript front end.</li>
-<li>Wrote the versioned architecture and technology specification, with 41 C4, UML and data-model diagrams; it is the reference for the developers and for Claude.</li>
+<li>Wrote the versioned architecture and technology specification, with 41 C4, UML and data-model diagrams. It is the reference for the developers and for Claude.</li>
 <li>Designed the alert path to reach farm staff within 60 seconds of a sensor reading, escalating across push, WhatsApp, SMS and voice calls.</li>
 <li>Responsible for the codebase, the test suite, automated testing and product releases.</li>
 </ul>
@@ -69,6 +69,16 @@ export default {
 </div>
 </li>
 </ol>
+
+<h2>Other work with AI</h2>
+<p>I use AI for routine work too, and automate what repeats.</p>
+<ul>
+<li>An OpenClaw agent on my own server sends me a daily Telegram summary: the status of the websites I look after, an API credit-balance reminder and tech headlines.</li>
+<li>I maintain a company accounts web app and several WordPress sites with Claude, from new features and fixes to domains and hosting.</li>
+<li>I draft architecture specifications, product vision and investor documents, and field guides with Claude.</li>
+<li>I translate and prepare open data with AI before analysis. Finnish crash data, for example, was turned into English with Gemini and then analyzed in Python and JupyterLab.</li>
+<li>I run small open models (Qwen) on my MacBook with vLLM-Metal and MLX to learn how agentic workflows behave up close.</li>
+</ul>
 
 <h2>Education</h2>
 <ol class="timeline">

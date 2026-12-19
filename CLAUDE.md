@@ -11,7 +11,8 @@ A static portfolio at https://mdnoman1538.github.io/. Pages are generated from `
 1. **Facts only from evidence.** Every claim about a project comes from that project's public repository (README, `docs/project-status.md`, ADRs, CI files) or from the owner. Link it with `evidence()` from `src/layout.mjs`. Never round numbers up, and never invent results.
 2. **Public content only.** No phone number, no email address, no local paths, no secrets.
 3. **FarmAI is an internal Chembiotech product.** Describe it only at the level of the owner's CV: purpose, role, stack and a simplified overview. No internal documents or diagrams.
-4. **Plain, human language.** First person, short sentences, no buzzwords, American spelling.
+4. **Plain, human language.** First person, short sentences, no buzzwords, no slogans, American spelling. No em or en dashes: `check.mjs` fails on them.
+5. **Method and practice are separate claims (ADR-0003).** A statement about the method links to its stage in the AI build playbook. A statement about what a repository does links to the file. Stages 5 and 6 of the playbook have not been run end to end yet, so say so wherever the site relies on them.
 
 ## Workflow rules
 
@@ -24,6 +25,6 @@ A static portfolio at https://mdnoman1538.github.io/. Pages are generated from `
 
 ```bash
 node scripts/build.mjs        # regenerate the HTML
-node scripts/check.mjs        # links, assets, anchors, one h1 per page
+node scripts/check.mjs        # links, assets, anchors, one h1 per page, no long dashes
 python3 -m http.server 8000   # preview
 ```
