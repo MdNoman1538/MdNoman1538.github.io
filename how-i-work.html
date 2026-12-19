@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How I work with AI coding agents – Md Abdullah Al Noman</title>
-<meta name="description" content="Architecture first, written rules for the agent, small reviewed changes, tests, CI/CD, Claude Code hooks, and how I handle the ways AI-written code goes wrong.">
+<meta name="color-scheme" content="light dark">
+<title>How I build | Md Abdullah Al Noman</title>
+<meta name="description" content="The method I build software with: six stages from one prompt to a staged rollout, and the controls for quality, governance, safety and security, with links to where each can be checked.">
 <link rel="canonical" href="https://mdnoman1538.github.io/how-i-work.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How I work with AI coding agents – Md Abdullah Al Noman">
-<meta property="og:description" content="Architecture first, written rules for the agent, small reviewed changes, tests, CI/CD, Claude Code hooks, and how I handle the ways AI-written code goes wrong.">
+<meta property="og:title" content="How I build | Md Abdullah Al Noman">
+<meta property="og:description" content="The method I build software with: six stages from one prompt to a staged rollout, and the controls for quality, governance, safety and security, with links to where each can be checked.">
 <meta property="og:url" content="https://mdnoman1538.github.io/how-i-work.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,136 +20,311 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html" aria-current="page">How I work</a></li><li><a href="/projects/">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html" aria-current="page">How I build</a></li><li><a href="/projects/">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <div class="with-toc">
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
-<ul><li><a href="#architecture">Architecture first</a></li><li><a href="#rules">Written rules for the agent</a></li><li><a href="#small-changes">Small, reviewed changes</a></li><li><a href="#tests">Tests as the contract</a></li><li><a href="#ci">CI/CD</a></li><li><a href="#on-track">Staying on track</a></li><li><a href="#hooks">Claude Code hooks</a></li><li><a href="#failure-modes">AI failure modes</a></li><li><a href="#everyday">AI outside coding</a></li></ul>
+<ul><li><a href="#stages">Six stages</a></li><li><a href="#feature">One feature, start to finish</a></li><li><a href="#quality">Quality</a></li><li><a href="#governance">Governance</a></li><li><a href="#safety">Safety</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li></ul>
 </nav>
 <div>
-<h1>How I work with AI coding agents</h1>
-<p class="lead">Claude Code writes most of my code. Everything around it is there for two reasons: so I can check what it writes before it reaches main, and so the next session starts from what is written down rather than from what anyone remembers.</p>
+<h1>How I build</h1>
+<p class="lead">AI agents write the code and most of the documents. The method around them decides what they may do, who checks their work, and where a person has to sign. This page walks through that method and links to the places where you can check it.</p>
 
-<section id="architecture">
-<h2>Architecture first</h2>
-<p>Each project has a roadmap of phases with exit criteria, an architecture description, and decision records (ADRs) for anything hard to reverse. Accepted ADRs are never rewritten. A later decision supersedes them, so the reasoning stays readable.</p>
-<p>Exit criteria are concrete. The road-risk project leaves Phase 0 only when CI is green on a clean machine, the API works in a fresh environment, setup takes one command, and main is protected. FarmAI's architecture is a versioned specification with 41 C4, UML and data-model diagrams.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/roadmap.md"><code>docs/roadmap.md</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/architecture.md"><code>docs/architecture.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/tree/main/docs/decisions"><code>docs/decisions/</code></a></p>
+<section id="stages">
+<h2>Six stages</h2>
+<p>Each stage takes the output of the one before it. Agents draft, and the owner of the product decides. In my own projects I am the owner. The amber blocks list the decisions that wait for a person. None of them can be handed to an agent.</p>
+<ol class="stages detail">
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 1</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-1">Inception</a></h3>
+<p>One prompt becomes a settled design, through questions, drafts and owner decisions.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>Answers to the AI's questions</li><li>Each assumption: accept or reject</li><li>Scope and technology, on every pass</li><li>Sign-off at the exit gate</li></ul></div>
+</li>
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 2</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2">Requirements and backlog</a></h3>
+<p>The design becomes numbered, testable requirements, then issues, tasks and phases.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>Priority of each requirement</li><li>What the first release holds</li><li>Order of the phases</li><li>Sign-off at the exit gate</li></ul></div>
+</li>
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 3</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">Build setup</a></h3>
+<p>The rules, the agent team, the risk classes and the automated gates are fixed before any product code.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>What blocks a merge</li><li>What counts as critical</li><li>Budget, pace and models</li><li>Sign-off at the exit gate</li></ul></div>
+</li>
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 4</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">Build loop</a></h3>
+<p>Each issue goes through design, tests, code, independent reviews, fixes and merge.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>Answers to open questions</li><li>Pace and other levers, at any time</li><li>Changes to scope or rules</li><li>Sign-off at the exit gate</li></ul></div>
+</li>
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 5</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5">Release</a></h3>
+<p>The whole product is tested to break it and used by a person. The owner decides on evidence.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>Whether the product is accepted</li><li>What security coverage is measured against</li><li>Go or no-go</li><li>Sign-off at the exit gate</li></ul></div>
+</li>
+<li class="stage">
+<div class="stage-body">
+<p class="eyebrow">Stage 6</p>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6">Deployment</a></h3>
+<p>The approved release reaches users one group at a time, and is watched in use.</p>
+</div>
+<div class="decides"><p>Owner decides</p><ul><li>The rollout plan</li><li>Each widening to a new group</li><li>Hold, or go back</li><li>Whether the release is accepted</li></ul></div>
+</li>
+</ol>
+<p class="note"><strong>Where this stands.</strong> I wrote the method down as the <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">AI build playbook</a> and refined it after a first real project. Stages 1 to 4 have been run end to end on that project. Stages 5 and 6 have not. They are built on tooling written and tested there and on established practice, so I treat them as the plan until my first full release.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#overview"><code>playbook, overview</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a>, <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/README.md"><code>README.md</code></a></p>
 </section>
 
-<section id="rules">
-<h2>Written rules for the agent</h2>
-<p>Every repository has a CLAUDE.md that the agent reads first. It holds three kinds of rules:</p>
-<ul>
-<li>Design rules the code must keep, such as "the LLM never makes the safety decision" in the road-risk project, or "recording is deterministic, never an LLM" in projectViewer.</li>
-<li>Workflow rules: never commit to main, fix bugs test-first, measure instead of guessing, and ask me before pushing, opening or merging pull requests, or changing GitHub settings.</li>
-<li>Documentation duties for every session, described under <a href="#on-track">Staying on track</a>.</li>
-</ul>
-<p>Rules that must never break are also tests. In projectViewer, tests check that the Claude Code hook can never block the agent and that a user's settings file is merged, never replaced.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md (road risk)</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md (projectViewer)</code></a></p>
+<section id="feature">
+<h2>One feature, start to finish</h2>
+<p>The backlog from stage 2 is a list of issues. Each issue delivers a small set of requirements, and that is what I mean by a feature. In stage 4 every feature goes through the same pipeline, with one branch and one pull request each.</p>
+<figure class="diagram" id="feature-pipeline">
+<div class="diagram-scroll" tabindex="0" aria-label="One feature, from ready to merged (scrolls sideways on small screens)">
+<svg viewBox="0 0 790 205" style="min-width:640px;max-width:790px" role="img" aria-labelledby="feature-pipeline-t feature-pipeline-d" xmlns="http://www.w3.org/2000/svg">
+<title id="feature-pipeline-t">One feature, from ready to merged</title>
+<desc id="feature-pipeline-d">Eight steps. A script computes the risk class. The implementer writes a design note with the failure modes first, then the tests, which are seen to fail, then the code, and proves the tests catch faults. Independent reviewers check the code and the requirements. Every finding is fixed and the reviewer who raised it verifies the fix. A merge gate, which is a script, refuses the merge if a report is missing or a must-fix is open. Last, the records and the traceability are written.</desc>
+<defs><marker id="feature-pipeline-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="dg-edge"><path d="M184 45 L206 45" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M384 45 L406 45" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M584 45 L606 45" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M695 75 L695 103 L95 103 L95 130" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M184 160 L206 160" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M384 160 L406 160" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-edge"><path d="M584 160 L606 160" marker-end="url(#feature-pipeline-arrow)"/></g>
+<g class="dg-node"><rect x="6" y="15" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="95" y="35.5">1. Risk class,</tspan><tspan x="95" y="54.5">set by a script</tspan></text></g>
+<g class="dg-node"><rect x="206" y="15" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="295" y="35.5">2. Design note:</tspan><tspan x="295" y="54.5">failure modes first</tspan></text></g>
+<g class="dg-node"><rect x="406" y="15" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="495" y="35.5">3. Tests first,</tspan><tspan x="495" y="54.5">seen to fail</tspan></text></g>
+<g class="dg-node"><rect x="606" y="15" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="695" y="35.5">4. Code, then prove</tspan><tspan x="695" y="54.5">the tests</tspan></text></g>
+<g class="dg-node"><rect x="6" y="130" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="95" y="150.5">5. Independent</tspan><tspan x="95" y="169.5">reviews</tspan></text></g>
+<g class="dg-node"><rect x="206" y="130" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="295" y="150.5">6. Fix, and the</tspan><tspan x="295" y="169.5">reviewer verifies</tspan></text></g>
+<g class="dg-node gate"><rect x="406" y="130" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="495" y="150.5">7. Merge gate:</tspan><tspan x="495" y="169.5">a script decides</tspan></text></g>
+<g class="dg-node"><rect x="606" y="130" width="178" height="60" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="695" y="150.5">8. Records and</tspan><tspan x="695" y="169.5">traceability</tspan></text></g>
+</svg>
+</div>
+<figcaption>The design note is written for high and critical features. A critical feature adds two more steps: a reviewer attacks the design note before any code exists, and attacks the finished change before the merge.</figcaption>
+</figure>
+<p>How deep the checking goes depends on the risk class. A script works the class out from the files the feature changes, and nobody may lower it by hand.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Class</th><th scope="col">A missed bug here could</th><th scope="col">Before the code</th><th scope="col">Checks before the merge</th></tr></thead>
+<tbody>
+<tr><th scope="row">Critical</th><td>Leave a user unprotected, show one customer's data to another, or lose money</td><td>A written design note, attacked by a reviewer before any code is written</td><td>Code review at the highest effort, an attacker review, a requirements check, deliberate fault injection, and a user-view review for screens</td></tr>
+<tr><th scope="row">High</th><td>Weaken security, damage data in a migration, or break a deployment</td><td>A written design note</td><td>A code review and a requirements check</td></tr>
+<tr><th scope="row">Routine</th><td>Cause an ordinary, visible defect</td><td>Tests written first, as for every class</td><td>A code review and a requirements check, plus a deeper review of every few merged features together</td></tr>
+</tbody>
+</table>
+</div>
+<p>No agent reviews its own work. The implementer writes the tests and the code. A code reviewer and a requirements verifier read every change. For screens, a blind reviewer sees only the requirement and the running feature, never the code.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
 </section>
 
-<section id="small-changes">
-<h2>Small, reviewed changes</h2>
-<p>I use GitHub Flow: main always works, and every change arrives on a short-lived branch through a pull request. Commits follow Conventional Commits and explain why. A pull request has one purpose and aims at under 400 changed lines. Review is the bottleneck on purpose, because an agent writes code faster than a person can verify it.</p>
-<p>Pre-commit hooks refuse commits to main and any file containing a private key. Branch protection requires green CI. Claude Code's /code-review gives a second opinion on each pull request, and I decide which findings are real. The pull request template ends with a box I tick myself: I have read and understood every line of this diff, including AI-written code.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/pull_request_template.md"><code>pull_request_template.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml"><code>.pre-commit-config.yaml</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0005-ai-code-review-strategy.md"><code>ADR-0005 (AI code review)</code></a></p>
-</section>
+<section id="quality">
+<h2>Quality</h2>
+<p>No single check is trusted alone. Each one compares the work with something different, and each has a blind spot that another covers.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">Done by</th><th scope="col">Catches</th><th scope="col">Misses</th></tr></thead>
+<tbody>
+<tr><th scope="row">Tests</th><td>The machine, on every commit</td><td>Behavior that breaks</td><td>Criteria nobody wrote down, and weak tests</td></tr>
+<tr><th scope="row">Proving the tests</th><td>The implementer, then a reviewer on critical features</td><td>Tests that would not notice a broken feature</td><td>Faults nobody thought to try</td></tr>
+<tr><th scope="row">Code review</th><td>An agent that did not write the change</td><td>Poor design, security slips, unclear code</td><td>Whether it is the right feature</td></tr>
+<tr><th scope="row">Requirements check</th><td>The requirements verifier</td><td>Missing behavior, and extra behavior nobody asked for</td><td>A mistake in the requirement itself</td></tr>
+<tr><th scope="row">Attacker review</th><td>A different model, on critical features</td><td>Races, leaks between customers, ways around a rule</td><td>Ordinary usability</td></tr>
+<tr><th scope="row">User-view review</th><td>An agent that never sees the code</td><td>Screens that work but cannot be used</td><td>Anything behind the screen</td></tr>
+<tr><th scope="row">Merge gate</th><td>A script</td><td>A skipped step, a missing report, an open must-fix</td><td>Whether the reports are any good</td></tr>
+</tbody>
+</table>
+</div>
+<p>Pace is a separate setting from quality. The owner can change how many features run at once, at any time. That never changes a review, a test or a fix rule. When time or budget runs short, the build slows down and no check is skipped.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a></p>
 
-<section id="tests">
-<h2>Tests as the contract</h2>
+<h3 id="gates">In my repositories: every change passes the same gates</h3>
+<p>These are the ten steps a change goes through in my public projects, whether the agent wrote it or I did. It reaches main only after all of them.</p>
+<ol class="gates">
+<li><strong>Plan</strong><span>A roadmap phase, and an ADR for anything hard to reverse</span></li>
+<li><strong>Branch</strong><span>Short-lived, named after the change, never on main</span></li>
+<li class="stop"><strong>Failing test</strong><span>Every bug is reproduced in a test before it is fixed</span><span class="visually-hidden"> (this gate can stop a change)</span></li>
+<li><strong>Agent writes</strong><span>Claude Code works from the rules in CLAUDE.md</span></li>
+<li class="stop"><strong>Local checks</strong><span>Pre-commit: lint, format, lockfile, no keys, no commits to main</span><span class="visually-hidden"> (this gate can stop a change)</span></li>
+<li><strong>Commit</strong><span>Conventional Commit with a Changes: note per function</span></li>
+<li><strong>Pull request</strong><span>One purpose, under about 400 changed lines</span></li>
+<li class="stop"><strong>CI</strong><span>Lint, tests, lockfiles, and generated files that match their source</span><span class="visually-hidden"> (this gate can stop a change)</span></li>
+<li class="stop"><strong>Review</strong><span>Claude Code /code-review as a second opinion, then I read every line</span><span class="visually-hidden"> (this gate can stop a change)</span></li>
+<li><strong>Deploy</strong><span>GitHub Pages or Render. FarmAI is designed for GitOps with Argo CD</span></li>
+</ol>
+<p class="legend">An amber bar marks a gate that can stop a change.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0004-development-workflow.md"><code>ADR-0004</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml"><code>.pre-commit-config.yaml</code></a></p>
+
+<h3 id="tests">Tests are the contract</h3>
 <p>Tests decide when the agent's work is done. Every bug fix starts with a test that fails for the right reason. In the road-risk project, the commit that reproduced a failure on a fresh environment came first, and the fix followed in the next commit.</p>
-<p>Some tests guard the architecture itself: a layout test fails if a moved file points at the wrong folder. Finland Road Risk Intelligence runs 117 tests and projectViewer over 90, on every pull request.</p>
+<p>Some tests guard the architecture itself. A layout test fails if a moved file points at the wrong folder. Finland Road Risk Intelligence runs 117 tests and projectViewer over 90, on every pull request.</p>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/commit/b6c6c9b"><code>failing test</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/commit/45e94f4"><code>the fix</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/tests/test_project_layout.py"><code>test_project_layout.py</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a></p>
-</section>
 
-<section id="ci">
-<h2>CI/CD</h2>
-<p>CI checks what people forget, not only what they get wrong. In the Python projects it installs exactly the locked dependency versions, and it fails when a generated file drifts from its source.</p>
+<h3 id="ci">What CI checks</h3>
+<p>CI also checks the things people forget. In the Python projects it installs exactly the locked dependency versions, and it fails when a generated file drifts from its source.</p>
 <div class="table-scroll">
 <table>
 <thead><tr><th scope="col">Project</th><th scope="col">Checked on every pull request</th><th scope="col">Delivered to</th></tr></thead>
 <tbody>
-<tr><td><a href="/projects/project-viewer.html">projectViewer</a></td><td>Ruff lint and format; lock file matches pyproject.toml; pytest; viewer unit tests and production build; the viewer shipped inside the Python package matches its source</td><td>Installed from GitHub with uv; Claude Code plugin marketplace</td></tr>
-<tr><td><a href="/projects/road-risk.html">Finland Road Risk Intelligence</a></td><td>Ruff lint and format; lock file matches pyproject.toml; Render's requirements file matches the lock file; pytest against the checksum-verified crash database</td><td>Render (dashboard and API)</td></tr>
-<tr><td><a href="/projects/learning-site.html">AI-Driven Development Learning</a></td><td>Coverage check: every dependency and decision is explained; type check; build</td><td>GitHub Pages, deployed by GitHub Actions</td></tr>
-<tr><td><a href="/projects/farmai.html">FarmAI</a> (designed)</td><td>Build, test, scan and sign every change; architecture tests keep module boundaries</td><td>Kubernetes, with Helm and Argo CD (GitOps)</td></tr>
-<tr><td>This site</td><td>Pages rebuilt from source match the committed HTML; every internal link and anchor resolves</td><td>GitHub Pages</td></tr>
+<tr><td><a href="/projects/project-viewer.html">projectViewer</a></td><td>Ruff lint and format. The lock file matches pyproject.toml. pytest. Viewer unit tests and production build. The viewer shipped inside the Python package matches its source.</td><td>Installed from GitHub with uv, and the Claude Code plugin marketplace</td></tr>
+<tr><td><a href="/projects/road-risk.html">Finland Road Risk Intelligence</a></td><td>Ruff lint and format. The lock file matches pyproject.toml. Render's requirements file matches the lock file. pytest against the checksum-verified crash database.</td><td>Render (dashboard and API)</td></tr>
+<tr><td><a href="/projects/learning-site.html">AI-Driven Development Learning</a></td><td>Coverage check: every dependency and decision is explained. Type check. Build.</td><td>GitHub Pages, deployed by GitHub Actions</td></tr>
+<tr><td><a href="/projects/farmai.html">FarmAI</a> (designed)</td><td>Build, test, scan and sign every change. Architecture tests keep module boundaries.</td><td>Kubernetes, with Helm and Argo CD (GitOps)</td></tr>
+<tr><td>This site</td><td>Pages rebuilt from source match the committed HTML. Every internal link and anchor resolves.</td><td>GitHub Pages</td></tr>
 </tbody>
 </table>
 </div>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml"><code>ci.yml (projectViewer)</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/.github/workflows/ci.yml"><code>ci.yml (road risk)</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/.github/workflows/deploy.yml"><code>deploy.yml (learning site)</code></a></p>
 </section>
 
-<section id="on-track">
-<h2>Staying on track</h2>
-<p>An agent forgets everything between sessions, so the project has to remember. Every session ends with a devlog entry that records the reasoning, the surprises and the dead ends, an updated project-status file, and an ADR for any significant decision. The next session, mine or the agent's, starts by reading them.</p>
-<p>Performance and data claims come only from measurements that were actually run, with the method written down. In the road-risk project a point-risk lookup took 78 ms. Measuring showed that most of it went on opening a database connection and loading the spatial extension on every call. Reusing one connection brought it to 15 ms.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/docs/devlog"><code>docs/devlog/</code></a></p>
-</section>
+<section id="governance">
+<h2>Governance</h2>
+<p>A person makes every decision that matters, the rules are written where the agent reads them, and what happened can be traced afterwards.</p>
 
-<section id="hooks">
-<h2>Claude Code hooks</h2>
-<p>I use Claude Code hooks to record how the code is built, without slowing the agent down. projectViewer's plugin registers three: after every edit, on every prompt, and when the agent stops.</p>
-<pre><code>"PostToolUse": [
-  { "matcher": "Edit|Write|MultiEdit",
-    "hooks": [{ "type": "command",
-                "command": "projectviewer hook &gt;/dev/null 2&gt;&amp;1 || true",
-                "timeout": 5 }] }
-]</code></pre>
-<p>Each event goes to a local server and shows up on a live map of the codebase. The command prints nothing and always succeeds, so it can never block the agent. Prompt text is recorded only if I opt in, and nothing leaves the machine.</p>
-<p>The other half is the commit message. Every commit has a Changes: section with one line per changed function, and projectViewer shows each note on the code it names:</p>
+<h3 id="decides">A person decides</h3>
+<p>Each stage lists the decisions that belong to the owner, and the work waits for them. The owner sets what blocks a merge, what counts as critical, the budget, and go or no-go for a release. A rule change that reduces checking needs the owner's approval and is recorded as a decision. A change that adds checking needs no approval.</p>
+<p>In my repositories the agent asks me before pushing, opening or merging a pull request, or changing GitHub settings. The pull request template ends with a box I tick myself: I have read and understood every line of this diff, including AI-written code.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/pull_request_template.md"><code>pull_request_template.md</code></a></p>
+
+<h3 id="rules">Written rules for the agent</h3>
+<p>Every repository has a CLAUDE.md that the agent reads first. It holds three kinds of rules:</p>
+<ul>
+<li>Design rules the code must keep, such as "the LLM never makes the safety decision" in the road-risk project, or "recording is deterministic, never an LLM" in projectViewer.</li>
+<li>Workflow rules: never commit to main, fix bugs test-first, measure instead of guessing.</li>
+<li>Documentation duties for every session: a devlog entry, an updated status file, and an ADR for any significant decision.</li>
+</ul>
+<p>Rules that must never break are also tests. In projectViewer, tests check that the Claude Code hook can never block the agent and that a user's settings file is merged, never replaced.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md (road risk)</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md (projectViewer)</code></a></p>
+
+<h3 id="records">Records and traceability</h3>
+<p>In the playbook every requirement gets an ID. The issue lists the requirement IDs it delivers, a test's name begins with the ID, and every commit message ends with the requirement and the task. A script fills the traceability matrix from those names and fails on any gap. Nobody fills it in by hand.</p>
+<p>An agent forgets everything between sessions, so the project has to remember. Each project has a roadmap of phases with exit criteria, and decision records (ADRs) for anything hard to reverse. Accepted ADRs are never rewritten. A later decision supersedes them, so the reasoning stays readable. Every session ends with a devlog entry that records the reasoning, the surprises and the dead ends.</p>
+<p>The commit message is part of the record. Every commit has a Changes: section with one line per changed function, and projectViewer shows each note on the code it names:</p>
 <pre><code>fix(tax): new VAT rate
 
 Changes:
 - shop/tax.py::rate: changed. Returns the new rate.
 - shop/tax.py::label: new. Name shown on receipts.
 Refs #7</code></pre>
-<p>The same records feed my <a href="/projects/learning-site.html">learning site</a>: a sync script imports each project's ADRs, devlogs and CI facts, so what I learn while building is published without being retyped.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/plugin/hooks/hooks.json"><code>hooks.json</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/README.md"><code>README.md (projectViewer)</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/sources.config.json"><code>sources.config.json</code></a></p>
+<p>projectViewer's Claude Code plugin also records every edit, prompt and stop on a local server. The hook prints nothing and always succeeds, so it can never block the agent. Prompt text is recorded only if I opt in, and nothing leaves the machine.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2"><code>playbook, stage 2</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/roadmap.md"><code>docs/roadmap.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/tree/main/docs/decisions"><code>docs/decisions/</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/docs/devlog"><code>docs/devlog/</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/plugin/hooks/hooks.json"><code>hooks.json</code></a></p>
+
+<h3 id="lead">One lead, no side channels</h3>
+<p>The owner talks to one lead agent. The lead briefs specialist agents and reads their short reports. Agents do not message each other, and the owner does not message agents, so nothing is said that is not recorded. Files are the source of truth. If a report and a file disagree, the file is right.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#agents"><code>playbook, agents</code></a></p>
 </section>
 
-<section id="failure-modes">
-<h2>AI failure modes, and what I do about them</h2>
+<section id="safety">
+<h2>Safety</h2>
+
+<h3 id="final-call">The model never makes the final call</h3>
+<p>The road-risk project fixes this in its first decision record. The risk decision and the alert trigger come from deterministic code and a calibrated statistical model. An LLM may explain an alert afterwards, and if it fails the alerts still work.</p>
+<p>In PR World the AI can raise a risk but never lower it. A check that did not run shows as "Not checked", never as a pass, and a named person signs.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0001-llm-is-not-the-risk-decision-maker.md"><code>ADR-0001 (road risk)</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md (road risk)</code></a>, <a href="https://github.com/MdNoman1538/pr-world/blob/main/README.md"><code>README.md (PR World)</code></a></p>
+
+<h3 id="measured">Claims come from measurements</h3>
+<p>Performance and data claims come only from measurements that were actually run, with the method written down. In the road-risk project a point-risk lookup took 78 ms. Measuring showed that most of that time went on opening a database connection and loading the spatial extension on every call. Reusing one connection brought it to 15 ms.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></p>
+
+<h3 id="rollout">A release goes out in steps</h3>
+<p>In the playbook, go or no-go is decided on a pack of evidence, and a missing report means no-go. The approved release goes to a small pilot group first. Each wider group waits for the owner's decision on the numbers from the last one.</p>
+<p>The rollback is rehearsed with data before any user is reached. If something breaks in production, the rule is to go back first and investigate second. A business date can cut scope. It never cuts a check.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6"><code>playbook, stage 6</code></a></p>
+
+<h3 id="failure-modes">What goes wrong with AI-written code, and what I do about it</h3>
 <div class="table-scroll">
 <table>
-<thead><tr><th scope="col">What goes wrong with AI-written code</th><th scope="col">What I do about it</th><th scope="col">Where it lives</th></tr></thead>
+<thead><tr><th scope="col">What goes wrong</th><th scope="col">What I do about it</th><th scope="col">Where it lives</th></tr></thead>
 <tbody>
-<tr><td>The agent sounds sure about something that isn't true</td><td>Every link or finding carries evidence or a certainty label (proven, inferred, pattern). No cited line, no finding.</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0002-world-format.md">projectViewer ADR-0002</a>; <a href="https://github.com/MdNoman1538/pr-world/blob/main/README.md">PR World rules</a></td></tr>
+<tr><td>The agent sounds sure about something that isn't true</td><td>Every link or finding carries evidence or a certainty label (proven, inferred, pattern). No cited line, no finding.</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0002-world-format.md">projectViewer ADR-0002</a>, <a href="https://github.com/MdNoman1538/pr-world/blob/main/README.md">PR World rules</a></td></tr>
 <tr><td>Context is lost between sessions</td><td>The agent reads the roadmap, the status file and the ADRs before non-trivial work. Each session leaves a devlog entry.</td><td><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a></td></tr>
-<tr><td>More code than a person can review</td><td>Small, single-purpose pull requests, and a map of what each change affects</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; <a href="/projects/project-viewer.html">projectViewer</a></td></tr>
-<tr><td>Tests share the agent's blind spots</td><td>Bug fixes start with a failing test. In PR World, a test agent writes tests from the ticket without seeing the code.</td><td><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a>; <a href="/projects/pr-world.html">PR World</a></td></tr>
+<tr><td>More code than a person can review</td><td>Small pull requests with one purpose, and a map of what each change affects</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>, <a href="/projects/project-viewer.html">projectViewer</a></td></tr>
+<tr><td>Tests share the agent's blind spots</td><td>Bug fixes start with a failing test. In PR World, a test agent writes tests from the ticket without seeing the code.</td><td><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a>, <a href="/projects/pr-world.html">PR World</a></td></tr>
 <tr><td>An LLM ends up making a safety decision</td><td>Risk scoring stays deterministic. The LLM only explains, after the fact.</td><td><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0001-llm-is-not-the-risk-decision-maker.md">Road risk ADR-0001</a></td></tr>
-<tr><td>Secrets or private data reach the repository</td><td>Pre-commit detects private keys. Environment files and raw data are never committed. Public repositories follow written content rules.</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml">.pre-commit-config.yaml</a>; <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0004-public-content-rules.md">ADR-0004</a></td></tr>
+<tr><td>Secrets or private data reach the repository</td><td>Pre-commit detects private keys. Environment files and raw data are never committed. Public repositories follow written content rules.</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml">.pre-commit-config.yaml</a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0004-public-content-rules.md">ADR-0004</a></td></tr>
 <tr><td>The agent acts outside its task</td><td>It asks me before pushing, opening or merging pull requests, or changing GitHub settings.</td><td><a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md">CLAUDE.md</a></td></tr>
 </tbody>
 </table>
 </div>
 </section>
 
-<section id="everyday">
-<h2>AI outside coding</h2>
-<p>I use AI for routine work too, and automate what repeats.</p>
+<section id="security">
+<h2>Security</h2>
+
+<h3 id="attack">The product is attacked before release</h3>
+<p>In stage 5 two agents work every screen of the product on a test environment. One uses it correctly. The other tries to break it. They never share a context, so the second does not inherit the first one's idea of how the product is meant to be used. Each path they take is saved as a script, so the whole campaign runs again on every new release candidate.</p>
+<div class="table-scroll">
+<table>
+<thead><tr><th scope="col">What is tried</th><th scope="col">Passes when</th></tr></thead>
+<tbody>
+<tr><td>Unexpected input, on every field of every screen and every interface</td><td>Each is refused safely. Nothing wrong is saved and nothing internal is shown.</td></tr>
+<tr><td>Access: every action, as every role, against another customer's data</td><td>Each is refused unless the requirement allows it.</td></tr>
+<tr><td>Sign-in and sessions: guessing, reuse of old sessions, altered proofs of identity</td><td>Each attempt fails, and repeated attempts are slowed or locked.</td></tr>
+<tr><td>Hostile content: text written to be run as a query or code, dangerous files, forged requests</td><td>Nothing hostile is run, stored unsafely or shown back to another user.</td></tr>
+<tr><td>Components, secrets and settings, scanned on every artifact, the code history and the deployment</td><td>No high or critical finding is open.</td></tr>
+<tr><td>Timing: the same request twice, two users on one record, a step interrupted</td><td>No duplicate, no lost update, no half-finished state.</td></tr>
+<tr><td>Failure and recovery: a server stopped, the network cut, a backup restored</td><td>The product survives or recovers within its target, and the data returns complete.</td></tr>
+</tbody>
+</table>
+</div>
+<p>On critical features the attack starts earlier. A reviewer tries to break the design note before any code is written, and then tries to break the finished change.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
+
+<h3 id="coverage">Coverage against a named checklist</h3>
+<p>Coverage is measured against a recognized security checklist, chosen for the kind of product. Every item is mapped to the test that covers it. An item with no passing test, and no reason approved by the owner by name, blocks the release.</p>
+<p>Full coverage means every item on that list has a passing test. It does not mean the product has no weakness, because no list contains the weakness nobody has thought of yet. That is why the release still goes out in steps and keeps a rehearsed way back.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a></p>
+
+<h3 id="repo-security">In my repositories</h3>
 <ul>
-<li>An OpenClaw agent on my own server sends me a daily Telegram summary: the status of the websites I look after, an API credit-balance reminder and tech headlines.</li>
-<li>I maintain a company accounts web app and several WordPress sites with Claude, from new features and fixes to domains and hosting.</li>
-<li>I draft architecture specifications, product vision and investor documents, and field guides with Claude.</li>
-<li>I translate and prepare open data with AI before analysis. Finnish crash data, for example, was turned into English with Gemini and then analyzed in Python and JupyterLab.</li>
-<li>I run small open models (Qwen) on my MacBook with vLLM-Metal and MLX to learn how agentic workflows behave up close.</li>
+<li>Pre-commit hooks refuse a commit that contains a private key, and refuse commits to main.</li>
+<li>Environment files, raw data and personal data are never committed.</li>
+<li>The public sites follow written content rules: no phone number, no email address, no local paths, no secrets.</li>
+<li>The CI of this site runs with read-only access to the repository.</li>
+<li>In PR World the server enforces access and logs it in a hash-chained audit log.</li>
+<li>FarmAI's delivery pipeline is designed to build, test, scan and sign every change.</li>
 </ul>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml"><code>.pre-commit-config.yaml</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md (road risk)</code></a>, <a href="https://github.com/MdNoman1538/MdNoman1538.github.io/blob/main/docs/decisions/0002-public-content-rules.md"><code>ADR-0002 (this site)</code></a>, <a href="https://github.com/MdNoman1538/MdNoman1538.github.io/blob/main/.github/workflows/ci.yml"><code>ci.yml (this site)</code></a>, <a href="https://github.com/MdNoman1538/pr-world/blob/main/README.md"><code>README.md (PR World)</code></a></p>
+</section>
+
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+<li>Stages 5 and 6 have not been run end to end yet. Until my first full release they are the plan.</li>
+<li>The build loop is AI checking AI against written requirements. That catches broken code, missed criteria and security holes. It does not show whether real users can use the product. The first check that is not AI checking AI is a person using the product in stage 5.</li>
+<li>Agents built on the same models share blind spots. Where a product holds other people's data or money, the playbook recommends a test by people outside the project.</li>
+<li>Many small agents use more tokens than one long conversation, because each one starts cold and reads its inputs again. What that buys is a project that survives any interrupted session.</li>
+</ul>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#agents"><code>playbook, agents</code></a></p>
 </section>
 </div>
 </div>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<div>
+<p class="footer-name">Md Abdullah Al Noman</p>
+<p>Software engineer in Oulu, Finland.</p>
+</div>
 <ul class="footer-links">
 <li><a href="https://github.com/MdNoman1538">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+<li><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">AI build playbook</a></li>
 </ul>
 <p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
 </div>

@@ -1,7 +1,7 @@
 export default {
   path: '/404.html',
   out: '404.html',
-  title: 'Page not found – Md Abdullah Al Noman',
+  title: 'Page not found | Md Abdullah Al Noman',
   description: 'This page does not exist.',
   body: `
 <h1>This page doesn't exist</h1>

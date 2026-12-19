@@ -48,7 +48,7 @@ const adrs = [
 export default {
   path: '/projects/learning-site.html',
   out: 'projects/learning-site.html',
-  title: 'AI-Driven Development Learning – Md Abdullah Al Noman',
+  title: 'AI-Driven Development Learning | Md Abdullah Al Noman',
   description:
     'A public site that teaches the reasoning behind real projects built with an AI coding agent. Its records are imported from the project repositories, and the build fails on any gap.',
   body: `

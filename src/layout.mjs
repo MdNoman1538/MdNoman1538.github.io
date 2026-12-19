@@ -26,6 +26,9 @@ export const LIVE = {
   pb: 'https://mdnoman1538.github.io/FDD_ARCHITECTURE/', // GitHub Pages, index.html
 };
 
+// A stage of the playbook, by number. The playbook opens the stage named in the address.
+export const stage = (n) => `${LIVE.pb}#stage-${n}`;
+
 // " · <a>label</a>" when the live link exists, else nothing.
 export const live = (href, label = 'Live demo') => (href ? ` · <a href="${href}">${label}</a>` : '');
 
@@ -43,7 +46,7 @@ export function evidence(...items) {
 }
 
 const NAV = [
-  { href: '/how-i-work.html', label: 'How I work' },
+  { href: '/how-i-work.html', label: 'How I build' },
   { href: '/projects/', label: 'Projects' },
   { href: '/experience.html', label: 'Experience' },
 ];
@@ -58,6 +61,7 @@ export function layout({ path, title, description, body }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${SITE.url}${path}">
@@ -82,10 +86,14 @@ ${body.trim()}
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>${SITE.name}, software engineer in Oulu, Finland.</p>
+<div>
+<p class="footer-name">${SITE.name}</p>
+<p>Software engineer in Oulu, Finland.</p>
+</div>
 <ul class="footer-links">
 <li><a href="${SITE.github}">GitHub</a></li>
 <li><a href="${SITE.linkedin}">LinkedIn</a></li>
+<li><a href="${LIVE.pb}">AI build playbook</a></li>
 </ul>
 <p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="${SITE.source}">Source of this site</a>.</p>
 </div>

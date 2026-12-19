@@ -48,7 +48,7 @@ const adrs = [
 export default {
   path: '/projects/project-viewer.html',
   out: 'projects/project-viewer.html',
-  title: 'projectViewer – Md Abdullah Al Noman',
+  title: 'projectViewer | Md Abdullah Al Noman',
   description:
     'A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.',
   body: `
@@ -58,7 +58,7 @@ export default {
 <dl class="facts">
 <dt>Built</dt><dd>November 2026, version 0.2.0</dd>
 <dt>Stack</dt><dd>Python 3.12, React, deck.gl, Vite, uv</dd>
-<dt>Scope</dt><dd>Python projects for now; other languages are planned</dd>
+<dt>Scope</dt><dd>Python projects for now. Other languages are planned.</dd>
 <dt>Code</dt><dd><a href="${REPO.pv}">github.com/MdNoman1538/projectViewer</a></dd>
 ${LIVE.pv ? `<dt>Demo</dt><dd><a href="${LIVE.pv}">A read-only snapshot</a> of Road Risk, projectViewer itself and a sample project</dd>` : ''}
 <dt>Hosting</dt><dd>The tool runs on your own machine. The demo is a static export (<a href="${file('pv', 'src/projectviewer/export.py')}"><code>export.py</code></a>, <a href="${file('pv', 'demo/README.md')}"><code>demo/</code></a>) served by Vercel</dd>
@@ -76,7 +76,7 @@ ${LIVE.pv ? `<dt>Demo</dt><dd><a href="${LIVE.pv}">A read-only snapshot</a> of R
 ${architecture}
 
 <h2>Built for work with an AI agent</h2>
-<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer; it prints nothing and always succeeds, so it can never slow down or block the agent.</p>
+<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer. It prints nothing and always succeeds, so it can never slow down or block the agent.</p>
 ${evidence(['plugin/', `${REPO.pv}/tree/main/plugin`], ['CLAUDE.md', file('pv', 'CLAUDE.md')])}
 
 <h2>Decisions</h2>
@@ -84,7 +84,7 @@ ${evidence(['plugin/', `${REPO.pv}/tree/main/plugin`], ['CLAUDE.md', file('pv', 
 ${adrs.map(([f, t]) => `<li><a href="${file('pv', `docs/decisions/${f}`)}">${t}</a></li>`).join('\n')}
 </ol>
 
-<h2>Measured, not guessed</h2>
+<h2>Measurements</h2>
 <p>Timings from an Apple M3 (8 cores) with Python 3.12, best of several runs.</p>
 <div class="table-scroll">
 <table>
@@ -106,7 +106,7 @@ ${evidence(['project-status.md', file('pv', 'docs/project-status.md')])}
 <p>36 commits in two days, merged through seven pull requests, each with green CI. Eight ADRs, a devlog, 74 Python tests and 18 viewer tests. CI checks lint, formatting, the lock file, the tests, and that the viewer bundled into the Python package matches its source.</p>
 ${evidence(['ci.yml', file('pv', '.github/workflows/ci.yml')], ['CONTRIBUTING.md', file('pv', 'CONTRIBUTING.md')])}
 
-<h2>Honest limits</h2>
+<h2>Limits</h2>
 <ul>
 <li>Only Python is analyzed. Projects in other languages get live changes and the activity feed, but an almost empty map.</li>
 <li>The full pandas map is 31 MB of JSON, too much for the browser at once. Compressed transport and on-demand loading are planned.</li>

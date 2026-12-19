@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>projectViewer – Md Abdullah Al Noman</title>
+<meta name="color-scheme" content="light dark">
+<title>projectViewer | Md Abdullah Al Noman</title>
 <meta name="description" content="A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.">
 <link rel="canonical" href="https://mdnoman1538.github.io/projects/project-viewer.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="projectViewer – Md Abdullah Al Noman">
+<meta property="og:title" content="projectViewer | Md Abdullah Al Noman">
 <meta property="og:description" content="A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/project-viewer.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,7 +20,7 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
@@ -29,7 +30,7 @@
 <dl class="facts">
 <dt>Built</dt><dd>November 2026, version 0.2.0</dd>
 <dt>Stack</dt><dd>Python 3.12, React, deck.gl, Vite, uv</dd>
-<dt>Scope</dt><dd>Python projects for now; other languages are planned</dd>
+<dt>Scope</dt><dd>Python projects for now. Other languages are planned.</dd>
 <dt>Code</dt><dd><a href="https://github.com/MdNoman1538/projectViewer">github.com/MdNoman1538/projectViewer</a></dd>
 <dt>Demo</dt><dd><a href="https://projectviewer-demo.vercel.app/">A read-only snapshot</a> of Road Risk, projectViewer itself and a sample project</dd>
 <dt>Hosting</dt><dd>The tool runs on your own machine. The demo is a static export (<a href="https://github.com/MdNoman1538/projectViewer/blob/main/src/projectviewer/export.py"><code>export.py</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/demo/README.md"><code>demo/</code></a>) served by Vercel</dd>
@@ -73,7 +74,7 @@
 </figure>
 
 <h2>Built for work with an AI agent</h2>
-<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer; it prints nothing and always succeeds, so it can never slow down or block the agent.</p>
+<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer. It prints nothing and always succeeds, so it can never slow down or block the agent.</p>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin"><code>plugin/</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></p>
 
 <h2>Decisions</h2>
@@ -88,7 +89,7 @@
 <li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0008-agent-ready-distribution.md">Agent-ready distribution: a Claude Code plugin, one-command setup, a packaged viewer</a></li>
 </ol>
 
-<h2>Measured, not guessed</h2>
+<h2>Measurements</h2>
 <p>Timings from an Apple M3 (8 cores) with Python 3.12, best of several runs.</p>
 <div class="table-scroll">
 <table>
@@ -110,7 +111,7 @@
 <p>36 commits in two days, merged through seven pull requests, each with green CI. Eight ADRs, a devlog, 74 Python tests and 18 viewer tests. CI checks lint, formatting, the lock file, the tests, and that the viewer bundled into the Python package matches its source.</p>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml"><code>ci.yml</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></p>
 
-<h2>Honest limits</h2>
+<h2>Limits</h2>
 <ul>
 <li>Only Python is analyzed. Projects in other languages get live changes and the activity feed, but an almost empty map.</li>
 <li>The full pandas map is 31 MB of JSON, too much for the browser at once. Compressed transport and on-demand loading are planned.</li>
@@ -119,10 +120,14 @@
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<div>
+<p class="footer-name">Md Abdullah Al Noman</p>
+<p>Software engineer in Oulu, Finland.</p>
+</div>
 <ul class="footer-links">
 <li><a href="https://github.com/MdNoman1538">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+<li><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">AI build playbook</a></li>
 </ul>
 <p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
 </div>

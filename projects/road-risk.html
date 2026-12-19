@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Finland Road Risk Intelligence – Md Abdullah Al Noman</title>
+<meta name="color-scheme" content="light dark">
+<title>Finland Road Risk Intelligence | Md Abdullah Al Noman</title>
 <meta name="description" content="Twelve years of Finnish road crashes in a spatial DuckDB database, a risk API and a bilingual map dashboard, being rebuilt into an offline in-car risk alert system.">
 <link rel="canonical" href="https://mdnoman1538.github.io/projects/road-risk.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Finland Road Risk Intelligence – Md Abdullah Al Noman">
+<meta property="og:title" content="Finland Road Risk Intelligence | Md Abdullah Al Noman">
 <meta property="og:description" content="Twelve years of Finnish road crashes in a spatial DuckDB database, a risk API and a bilingual map dashboard, being rebuilt into an offline in-car risk alert system.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/road-risk.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -19,7 +20,7 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
@@ -27,7 +28,7 @@
 <h1>Finland Road Risk Intelligence</h1>
 <p class="lead">Twelve years of Finnish road crashes in a spatial database, with a risk API and a map dashboard in Finnish and English. I'm now rebuilding it, phase by phase, into an offline road-risk alert system that runs in the car.</p>
 <dl class="facts">
-<dt>Built</dt><dd>November 2026; Phase 0 in progress</dd>
+<dt>Built</dt><dd>November 2026. Phase 0 is in progress.</dd>
 <dt>Stack</dt><dd>Python 3.12, DuckDB with the spatial extension, FastAPI, Streamlit and Folium, uv</dd>
 <dt>Data</dt><dd>Väylävirasto open crash data, CC BY 4.0</dd>
 <dt>Code</dt><dd><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence">github.com/MdNoman1538/Finland-Road-Risk-Intelligence</a></dd>
@@ -69,7 +70,7 @@
 </figure>
 
 <h2>Where it is going</h2>
-<p>Counting crashes in a circle is not risk. The next phases estimate risk per road segment, relative to traffic, and conditioned on the lighting, surface and weather right now. The car will use precomputed risk tiles in memory rather than live database queries (ADR-0003).</p>
+<p>Counting crashes inside a radius does not measure risk. The next phases estimate risk per road segment, relative to traffic, and conditioned on the lighting, surface and weather right now. The car will use precomputed risk tiles in memory rather than live database queries (ADR-0003).</p>
 <figure class="diagram" id="rr-target">
 <div class="diagram-scroll" tabindex="0" aria-label="Finland Road Risk Intelligence: the planned in-car safety path (scrolls sideways on small screens)">
 <svg viewBox="0 0 960 250" style="min-width:720px;max-width:960px" role="img" aria-labelledby="rr-target-t rr-target-d" xmlns="http://www.w3.org/2000/svg">
@@ -91,7 +92,7 @@
 <g class="dg-node muted"><rect x="560" y="195" width="300" height="46" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="710" y="218">LLM: explains an alert afterwards</tspan></text></g>
 </svg>
 </div>
-<figcaption>From Phase 5 onward. Scoring and alerting are deterministic or calibrated statistical code; the LLM never sits on this path (ADR-0001).</figcaption>
+<figcaption>From Phase 5 onward. Scoring and alerting are deterministic or calibrated statistical code. The LLM never sits on this path (ADR-0001).</figcaption>
 </figure>
 
 <h2>Roadmap</h2>
@@ -101,7 +102,7 @@
 <li><strong>Data foundation v2.</strong> Every crash has a road-segment ID.</li>
 <li><strong>Statistical risk baseline.</strong> Risk per corner in the dark and on ice, with confidence intervals.</li>
 <li><strong>Real-time context service.</strong> Current conditions for any point in under 100 ms.</li>
-<li><strong>ML conditional risk model.</strong> Beats the Phase 2 baseline on held-out years; inference under 10 ms.</li>
+<li><strong>ML conditional risk model.</strong> Beats the Phase 2 baseline on held-out years, with inference under 10 ms.</li>
 <li><strong>Road-ahead and alert engine.</strong> Replayed drives meet the targets for latency, alerts per 100 km and false alarms.</li>
 <li><strong>LLM layer, no fine-tuning.</strong> "Why did you warn me?" answered correctly, with citations.</li>
 <li><strong>Fine-tuning a small LLM.</strong> Matches the larger model on the task evals at a fraction of the latency.</li>
@@ -141,10 +142,14 @@
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">
-<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<div>
+<p class="footer-name">Md Abdullah Al Noman</p>
+<p>Software engineer in Oulu, Finland.</p>
+</div>
 <ul class="footer-links">
 <li><a href="https://github.com/MdNoman1538">GitHub</a></li>
 <li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+<li><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">AI build playbook</a></li>
 </ul>
 <p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
 </div>
