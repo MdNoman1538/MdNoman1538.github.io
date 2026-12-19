@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI build playbook – Md Abdullah Al Noman</title>
+<meta name="description" content="A stage-by-stage guide to building software with AI agents and a human owner in the loop, from one prompt to a staged rollout.">
+<link rel="canonical" href="https://mdnoman1538.github.io/projects/ai-build-playbook.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI build playbook – Md Abdullah Al Noman">
+<meta property="og:description" content="A stage-by-stage guide to building software with AI agents and a human owner in the loop, from one prompt to a staged rollout.">
+<meta property="og:url" content="https://mdnoman1538.github.io/projects/ai-build-playbook.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="site-name" href="/">Md Abdullah Al Noman</a>
+<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I work</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<p class="crumbs"><a href="/projects/">Projects</a></p>
+<h1>AI build playbook</h1>
+<p class="lead">How a product goes from one prompt to working software with AI agents and a human in the loop. The AI does the writing. A person makes every decision.</p>
+<dl class="facts">
+<dt>Published</dt><dd>December 2026</dd>
+<dt>Form</dt><dd>One HTML page with interactive SVG diagrams, served by GitHub Pages</dd>
+<dt>Read it</dt><dd><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">mdnoman1538.github.io/FDD_ARCHITECTURE</a></dd>
+<dt>Source</dt><dd><a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE">github.com/MdNoman1538/FDD_ARCHITECTURE</a> (public to read, not open source)</dd>
+</dl>
+
+<h2>Six stages, one rule</h2>
+<figure class="diagram" id="pb-stages">
+<div class="diagram-scroll" tabindex="0" aria-label="AI build playbook: six stages, each closed by an owner sign-off (scrolls sideways on small screens)">
+<svg viewBox="0 0 1000 170" style="min-width:820px;max-width:1000px" role="img" aria-labelledby="pb-stages-t pb-stages-d" xmlns="http://www.w3.org/2000/svg">
+<title id="pb-stages-t">AI build playbook: six stages, each closed by an owner sign-off</title>
+<desc id="pb-stages-d">Six stages in order: Inception, Requirements and backlog, Build setup, Build loop, Release and Deployment. Each takes the output of the one before it. AI agents draft the work in every stage, and the owner signs off at the exit gate of each stage before the next one starts.</desc>
+<defs><marker id="pb-stages-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="dg-edge"><path d="M155 43 L175 43" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M320 43 L340 43" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M485 43 L505 43" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M650 43 L670 43" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M815 43 L835 43" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M82.5 71 L82.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M247.5 71 L247.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M412.5 71 L412.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M577.5 71 L577.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M742.5 71 L742.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-edge"><path d="M907.5 71 L907.5 100" marker-end="url(#pb-stages-arrow)"/></g>
+<g class="dg-node"><rect x="10" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="82.5" y="43">1. Inception</tspan></text></g>
+<g class="dg-node"><rect x="175" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="247.5" y="33.5">2. Requirements</tspan><tspan x="247.5" y="52.5">and backlog</tspan></text></g>
+<g class="dg-node"><rect x="340" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="412.5" y="43">3. Build setup</tspan></text></g>
+<g class="dg-node"><rect x="505" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="577.5" y="43">4. Build loop</tspan></text></g>
+<g class="dg-node"><rect x="670" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="742.5" y="43">5. Release</tspan></text></g>
+<g class="dg-node"><rect x="835" y="15" width="145" height="56" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="907.5" y="43">6. Deployment</tspan></text></g>
+<g class="dg-node gate"><rect x="10" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="82.5" y="125">Owner signs off</tspan></text></g>
+<g class="dg-node gate"><rect x="175" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="247.5" y="125">Owner signs off</tspan></text></g>
+<g class="dg-node gate"><rect x="340" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="412.5" y="125">Owner signs off</tspan></text></g>
+<g class="dg-node gate"><rect x="505" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="577.5" y="125">Owner signs off</tspan></text></g>
+<g class="dg-node gate"><rect x="670" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="742.5" y="125">Go or no-go</tspan></text></g>
+<g class="dg-node gate"><rect x="835" y="100" width="145" height="50" rx="4"/><text dominant-baseline="middle" text-anchor="middle"><tspan x="907.5" y="115.5">Release</tspan><tspan x="907.5" y="134.5">accepted</tspan></text></g>
+</svg>
+</div>
+<figcaption>In every stage the AI drafts and a person decides. The work waits only at the marked gates.</figcaption>
+</figure>
+<p>Each stage takes the output of the one before it. For each stage the playbook shows who acts, what the owner decides, which agents and Claude models do the work, and what the stage produces.</p>
+<ol>
+<li><strong>Inception.</strong> One prompt becomes a settled design, through questions, drafts and owner decisions.</li>
+<li><strong>Requirements and backlog.</strong> The design becomes testable requirements, then issues, tasks and phases.</li>
+<li><strong>Build setup.</strong> The rules, the agent team, the risk classes and the automated gates are fixed before any product code.</li>
+<li><strong>Build loop.</strong> Each issue goes through design, tests, code, independent reviews, fixes and merge, with full traceability.</li>
+<li><strong>Release.</strong> The whole product is tested to break it, and the owner decides go or no-go on evidence.</li>
+<li><strong>Deployment.</strong> The release reaches users one group at a time, with a rehearsed way back.</li>
+</ol>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/README.md"><code>README.md</code></a>, <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/index.html"><code>index.html</code></a></p>
+
+<h2>The rules behind it</h2>
+<ul>
+<li><strong>Quality comes first.</strong> Every stage output is checked by reviewers that did not write it, and the documents everything else depends on are checked twice. When time or budget runs short, the work slows down. It never skips a check.</li>
+<li><strong>One chat, many agents.</strong> The owner talks to one lead agent. The lead briefs specialist agents and reads their short reports. The documents and the project state live in files, so nothing is forgotten and the main chat stays short.</li>
+<li><strong>Nobody talks sideways.</strong> Agents do not message each other, and the owner does not message agents. Everything goes through the lead or through a file, so nothing is said that is not recorded.</li>
+<li><strong>Risk sets the depth.</strong> A script computes each issue's risk class, and the class decides how deep the issue is checked. Nobody sets or lowers it by hand.</li>
+</ul>
+<p>A separate section shows how the agents of each stage are connected and what they say to each other, row by row. I refined the method after a first real project. Model names are as of December 2026.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/index.html"><code>index.html</code></a></p>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>Md Abdullah Al Noman, software engineer in Oulu, Finland.</p>
+<ul class="footer-links">
+<li><a href="https://github.com/MdNoman1538">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/md-abdulllah-al-noman/">LinkedIn</a></li>
+</ul>
+<p class="colophon">Built with Claude Code and reviewed line by line by me. <a href="https://github.com/MdNoman1538/MdNoman1538.github.io">Source of this site</a>.</p>
+</div>
+</footer>
+</body>
+</html>

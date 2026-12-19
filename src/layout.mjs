@@ -13,6 +13,7 @@ export const REPO = {
   rr: 'https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence',
   ls: 'https://github.com/MdNoman1538/ai-driven-development-learning',
   pw: 'https://github.com/MdNoman1538/pr-world',
+  pb: 'https://github.com/MdNoman1538/FDD_ARCHITECTURE',
 };
 
 // Live, hosted versions. null = not confirmed yet: the link is left out, never guessed.
@@ -22,6 +23,7 @@ export const LIVE = {
   rrApi: null, // Vercel, deploy/vercel; link to /docs
   pw: 'https://pr-world-showcase.vercel.app/', // Vercel, showcase/ (the finished 12-PR run, read-only)
   pv: 'https://projectviewer-demo.vercel.app/', // Vercel, demo/ (read-only snapshot)
+  pb: 'https://mdnoman1538.github.io/FDD_ARCHITECTURE/', // GitHub Pages, index.html
 };
 
 // " · <a>label</a>" when the live link exists, else nothing.

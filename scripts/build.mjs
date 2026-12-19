@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, layout } from '../src/layout.mjs';
+import aiBuildPlaybook from '../src/pages/ai-build-playbook.mjs';
 import experience from '../src/pages/experience.mjs';
 import farmai from '../src/pages/farmai.mjs';
 import home from '../src/pages/home.mjs';
@@ -24,6 +25,7 @@ export const pages = [
   roadRisk,
   prWorld,
   learningSite,
+  aiBuildPlaybook,
   farmai,
   experience,
   notFound,
