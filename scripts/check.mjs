@@ -1,5 +1,6 @@
 // Checks the generated pages: every internal link and asset exists, every #anchor exists,
-// no page repeats an id, and every page has exactly one h1. Exits 1 on any problem.
+// no page repeats an id, every page has exactly one h1, and no page uses a long dash
+// (CLAUDE.md, content rule 4). Exits 1 on any problem.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { ROOT, pages } from './build.mjs';
@@ -34,6 +35,10 @@ for (const page of pages) {
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problems.push(`${rel}: has ${h1s} h1 elements, expected 1`);
 
+  // The owner's writing rule: no em or en dashes. A sentence that needs one is rewritten.
+  const dashes = html.match(/[\u2013\u2014]|&mdash;|&ndash;/g);
+  if (dashes) problems.push(`${rel}: has ${dashes.length} em or en dash(es); rewrite the sentence instead`);
+
   const seen = new Set();
   for (const id of ids(html)) {
     if (seen.has(id)) problems.push(`${rel}: id "${id}" is used more than once`);
@@ -59,4 +64,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problem(s) found.`);
   process.exit(1);
 }
-console.log(`Checked ${pages.length} pages: every internal link, asset and anchor resolves.`);
+console.log(`Checked ${pages.length} pages: every internal link, asset and anchor resolves, and no page uses a long dash.`);
