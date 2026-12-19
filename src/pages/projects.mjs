@@ -5,7 +5,7 @@ export default {
   out: 'projects/index.html',
   title: 'Projects – Md Abdullah Al Noman',
   description:
-    'projectViewer, Finland Road Risk Intelligence, PR World, AI-Driven Development Learning, FarmAI and my M.Sc. thesis: what each one does and how it was built.',
+    'projectViewer, Finland Road Risk Intelligence, PR World, AI-Driven Development Learning, the AI build playbook, FarmAI and my M.Sc. thesis: what each one does and how it was built.',
   body: `
 <h1>Projects</h1>
 <p class="lead">My public projects are built with Claude Code under the workflow described on <a href="/how-i-work.html">How I work</a>. Each page shows the architecture, the decisions and the numbers, with links to the evidence in the repository.</p>
@@ -37,6 +37,13 @@ export default {
 <div>
 <p>Teaches the reasoning behind these projects. It imports their ADRs, devlogs and CI facts from the repositories, and a coverage check fails the build if anything is unexplained.</p>
 <p class="stack">Astro, Starlight, TypeScript, GitHub Pages. <a href="${REPO.ls}">Code</a>${live(LIVE.ls, 'Visit the site')}</p>
+</div>
+</li>
+<li>
+<h3><a href="/projects/ai-build-playbook.html">AI build playbook</a><span class="where">Public guide, December 2026</span></h3>
+<div>
+<p>A stage-by-stage guide to building software with AI agents, from one prompt to a staged rollout. Each stage shows who acts, what the owner decides, and which agents and models do the work.</p>
+<p class="stack">One HTML page, interactive SVG diagrams, GitHub Pages. <a href="${REPO.pb}">Source</a>${live(LIVE.pb, 'Read the playbook')}</p>
 </div>
 </li>
 <li>
