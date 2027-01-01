@@ -85,6 +85,15 @@ export const PROJECTS = [
     links: [[LIVE.pb, 'Read the playbook']],
   },
   {
+    href: '/projects/arctic-tigers.html',
+    name: 'Oulun Arctic Tigers',
+    where: 'Club website, live since January 2027',
+    home: 'The website of a sports and culture club in Oulu, with event registration, member accounts and an admin panel. I led it from the requirements to the launch.',
+    full: 'The website of a sports and culture club in Oulu, in English and Finnish, with event registration, a waiting list, member accounts and an admin panel. I led it from the requirements to hosting and launch, and Claude Code wrote the code.',
+    stack: 'Next.js, TypeScript, Payload CMS, PostgreSQL, Docker',
+    links: [[LIVE.at, 'Visit the site']],
+  },
+  {
     href: '/projects/pr-world.html',
     name: 'PR World',
     where: 'Junction 2026 hackathon',
