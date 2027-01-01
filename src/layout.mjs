@@ -24,6 +24,7 @@ export const LIVE = {
   pw: 'https://pr-world-showcase.vercel.app/', // Vercel, showcase/ (the finished 12-PR run, read-only)
   pv: 'https://projectviewer-demo.vercel.app/', // Vercel, demo/ (read-only snapshot)
   pb: 'https://mdnoman1538.github.io/FDD_ARCHITECTURE/', // GitHub Pages, index.html
+  at: 'https://oulunarctictigers.com/', // the club's own server; the repository is private
 };
 
 // A stage of the playbook, by number. The playbook opens the stage named in the address.

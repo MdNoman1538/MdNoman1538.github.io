@@ -5,10 +5,10 @@ export default {
   out: 'projects/index.html',
   title: 'Projects | Md Abdullah Al Noman',
   description:
-    'The AI build playbook, PR World, projectViewer, Finland Road Risk Intelligence, AI-Driven Development Learning, FarmAI and my M.Sc. thesis: what each one does and how it was built.',
+    'The AI build playbook, the Oulun Arctic Tigers club website, PR World, projectViewer, Finland Road Risk Intelligence, AI-Driven Development Learning, FarmAI and my M.Sc. thesis: what each one does and how it was built.',
   body: `
 <h1>Projects</h1>
-<p class="lead">My public projects are built with Claude Code under the method described on <a href="/how-i-work.html">How I build</a>. Each page shows the architecture, the decisions and the numbers, with links to the evidence in the repository.</p>
+<p class="lead">My public projects are built with Claude Code under the method described on <a href="/how-i-work.html">How I build</a>. Each page shows the architecture, the decisions and the numbers, with links to the evidence in the repository. The club website and FarmAI have private code, so their pages describe them without it.</p>
 
 ${projectList('full')}
 

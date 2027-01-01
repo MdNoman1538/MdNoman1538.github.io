@@ -125,7 +125,7 @@ ${pillarCards}
 <p class="eyebrow">Work</p>
 <h2 id="projects-h">Projects</h2>
 </div>
-<p>My public projects are built with Claude Code under these rules. Each project page links its claims to files in the repository.</p>
+<p>My public projects are built with Claude Code under these rules. Each project page links its claims to files in the repository. The club website and FarmAI have private code, so their pages describe them without it.</p>
 ${projectList('home')}
 <p class="after-list"><a href="/projects/">All projects, including my M.Sc. thesis</a></p>
 </section>
