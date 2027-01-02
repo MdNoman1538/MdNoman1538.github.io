@@ -350,6 +350,28 @@ pre code {
   margin-top: 0;
   margin-bottom: 1.25rem;
 }
+.practices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1rem 2rem;
+  margin: 1.5rem 0;
+}
+.practices dt {
+  font-weight: 650;
+}
+.practices dt a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+.practices dt a:hover {
+  color: var(--lake);
+  text-decoration-color: currentColor;
+}
+.practices dd {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;

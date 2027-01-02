@@ -1,7 +1,17 @@
 import { stageStrip } from '../content.mjs';
-import { LIVE, SITE } from '../layout.mjs';
+import { LIVE, SITE, stage } from '../layout.mjs';
 import { PROJECTS } from '../projects/index.mjs';
 import { card } from '../projects/render.mjs';
+
+// How the work is done, in the owner's own terms. Each name links to the place that shows it.
+const practices = [
+  ['Feature-driven engineering', '/how-i-work.html#feature', 'One small feature at a time, each with its own tests and pull request.'],
+  ['Harness engineering', '/how-i-work.html#harness', 'The rules, hooks, tests and reviews that steer and check the agents.'],
+  ['Custom AI orchestration', '/how-i-work.html#lead', 'One lead agent briefs specialist agents. None of them reviews its own work.'],
+  ['Token use optimization', stage(4), 'Each step gets the model and effort it needs, and scripts do the bookkeeping.'],
+  ['Spec-driven development', stage(2), 'User stories become numbered, testable requirements before any code.'],
+  ['Test-first development', '/how-i-work.html#tests', 'A test is seen to fail before the code that makes it pass.'],
+];
 
 export default {
   path: '/',
@@ -11,8 +21,12 @@ export default {
     'Software engineer in Oulu, Finland. Projects you can open and try, each built with AI agents under written rules, with how it was built explained on its page.',
   body: `
 <section class="hero">
-<h1>I take software from the first requirement to production, one feature at a time.</h1>
-<p class="lead">I'm Noman, a software engineer in Oulu. I work close to the people who will use the system. AI agents write most of the code. I set the rules and sign off every stage.</p>
+<h1>I build software with AI agents, from user story to final product.</h1>
+<p class="lead">I'm Noman, a software engineer in Oulu. AI agents help through the whole process: requirements, design, code, tests and delivery. I set the rules and sign off every stage.</p>
+<dl class="practices">
+${practices.map(([name, href, what]) => `<div><dt><a href="${href}">${name}</a></dt><dd>${what}</dd></div>`).join('\n')}
+</dl>
+<p>The projects below show my software engineering in practice: the problem, the architecture, the tests and the decisions behind each one. Most have a live version you can try.</p>
 <p class="actions"><a class="button" href="${SITE.linkedin}">LinkedIn</a> <a class="button secondary" href="/how-i-work.html">How I build</a></p>
 </section>
 
