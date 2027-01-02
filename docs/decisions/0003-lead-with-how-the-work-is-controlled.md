@@ -1,6 +1,6 @@
 # ADR-0003: Version 2 leads with how the work is controlled
 
-- **Status:** Proposed (the owner accepts it by merging the pull request)
+- **Status:** Accepted (by the owner, merged 2026-12-19). The order of Home is superseded by [ADR-0004](0004-the-projects-lead.md)
 - **Date:** 2026-12-19
 
 ## Context

@@ -276,10 +276,8 @@ main li {
   color: var(--slate);
 }
 .eyebrow {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--slate);
   margin: 0;
 }
@@ -342,14 +340,14 @@ pre code {
 /* Home: hero */
 
 .hero {
-  padding-top: clamp(2.25rem, 5vw, 4rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
 }
 .hero h1 {
-  font-size: clamp(2.05rem, 1.35rem + 2.6vw, 3.2rem);
+  font-size: clamp(1.9rem, 1.35rem + 2vw, 2.9rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
-  max-width: 23ch;
-  margin-top: 0.75rem;
+  max-width: 40ch;
+  margin-top: 0;
   margin-bottom: 1.25rem;
 }
 .actions {
@@ -414,26 +412,19 @@ pre code {
   }
 }
 @media (min-width: 62rem) {
-  .hero,
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 19.5rem;
     gap: 0 3.5rem;
-    align-items: end;
-  }
-  .split {
     align-items: start;
   }
-  .hero .glance,
   .split .glance {
     margin-top: 0;
   }
 }
 .glance dt {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--slate);
   margin-bottom: 0.25rem;
 }
@@ -537,10 +528,8 @@ pre code {
   padding: 0.75rem 1rem 0.85rem;
 }
 .stage .decides p {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   margin: 0 0 0.4rem;
 }
 .stage .decides ul {
@@ -732,6 +721,481 @@ pre code {
   margin-top: 1rem;
 }
 
+/* Home: the projects, each with a real screenshot */
+
+.works {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.work {
+  position: relative;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.work-pic {
+  aspect-ratio: 16 / 10;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.work-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.work-pic .diagram {
+  margin: 0;
+  height: 100%;
+}
+.work-pic .diagram-scroll {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  display: grid;
+  align-items: center;
+}
+.work-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.2rem;
+}
+.work h3 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.work h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* The whole card opens the project page. The links at its foot stay above this layer. */
+.work h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.work:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.work h3 a:focus-visible {
+  outline: none;
+}
+.work:has(h3 a:focus-visible) {
+  outline: 3px solid var(--lake);
+  outline-offset: 2px;
+}
+.where {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--slate);
+  letter-spacing: 0;
+}
+.work .where {
+  margin: 0.2rem 0 0.7rem;
+}
+.work p {
+  margin-bottom: 0.8rem;
+}
+.work .how {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--slate);
+  margin-bottom: 0.6rem;
+}
+.work-built {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  font-size: 0.98rem;
+}
+.work .links {
+  margin: 0.9rem 0 0;
+}
+.work .links a {
+  position: relative;
+  z-index: 1;
+  font-weight: 600;
+  padding-block: 0.25rem;
+}
+.links span {
+  color: var(--slate);
+  font-size: 0.92rem;
+}
+@media (min-width: 48rem) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work.first {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 62rem) {
+  .work.first {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+  }
+  .work.first .work-pic {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .work.first h3 {
+    font-size: 1.7rem;
+  }
+}
+
+/* The steps a build went through. Filled: done. Half: partly. Hollow: not yet. */
+
+.track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.95rem;
+}
+.track li,
+.key .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.track li::before,
+.key .k::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  border: 2px solid var(--lake);
+  background: var(--lake);
+}
+.track .is-partly::before,
+.key .is-partly::before {
+  background: linear-gradient(90deg, var(--lake) 50%, transparent 50%);
+}
+.track .is-not-run,
+.key .is-not-run {
+  color: var(--slate);
+}
+.track .is-not-run::before,
+.key .is-not-run::before {
+  border-color: var(--slate);
+  background: none;
+}
+.key {
+  display: flex;
+  margin-top: 0.4rem;
+  gap: 0.9rem;
+  color: var(--slate);
+}
+
+
+/* A project page */
+
+figure.shot {
+  margin: 1.75rem 0 0;
+}
+figure.shot a {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper-2);
+}
+figure.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure.shot figcaption {
+  font-size: 0.93rem;
+  color: var(--slate);
+  margin-top: 0.6rem;
+  max-width: var(--prose);
+}
+#work h2 {
+  margin-top: 2.75rem;
+}
+#what {
+  margin-top: 2.5rem;
+}
+#what h2 {
+  margin-top: 0;
+}
+.shots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.shots figure.shot {
+  margin: 0;
+}
+.shots .phone {
+  max-width: 15rem;
+}
+@media (min-width: 48rem) {
+  .shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* One picture alone: the caption stands beside it. */
+  .shots figure.shot:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: end;
+  }
+  .shots:has(.phone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 11.5rem);
+  }
+}
+
+/* Sections that open and close. Native, so they work without a script. */
+
+.fold {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.fold summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1rem;
+  padding: 0.95rem 3rem 0.95rem 1.25rem;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--radius);
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary::after {
+  content: "";
+  position: absolute;
+  right: 1.4rem;
+  top: 1.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--slate);
+  border-bottom: 2px solid var(--slate);
+  transform: rotate(45deg);
+}
+.fold[open] > summary::after {
+  transform: translateY(0.25rem) rotate(225deg);
+}
+.fold summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.fold summary h3 {
+  margin: 0;
+}
+.fold .peek {
+  color: var(--slate);
+  font-size: 0.95rem;
+}
+.fold-body {
+  padding: 0.25rem 1.25rem 1.25rem;
+}
+.fold-body > :last-child {
+  margin-bottom: 0;
+}
+.fold-body h4 {
+  font-size: 1.02rem;
+  line-height: 1.3;
+  margin: 0 0 0.35rem;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.steps > li {
+  max-width: none;
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+.steps p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.steps .is-not-run p,
+.steps .is-not-run h4 {
+  color: var(--slate);
+}
+.steps .mine {
+  align-self: start;
+  background: var(--owner-bg);
+  border: 1px solid var(--owner-line);
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem 0.6rem;
+}
+.steps .mine strong {
+  display: block;
+  color: var(--owner);
+  font-size: 0.88rem;
+}
+@media (min-width: 52rem) {
+  .steps > li {
+    grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 17rem);
+  }
+  .steps > li:not(:has(.mine)) > p {
+    grid-column: 2 / -1;
+  }
+}
+
+.fold .pillars {
+  margin: 0;
+  gap: 1.25rem 2.5rem;
+}
+.fold .pillar {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  padding: 1rem 0 0;
+}
+.fold .pillar h4 {
+  margin-bottom: 0.7rem;
+}
+.fold .pillar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.fold .pillar li {
+  margin-bottom: 0.8rem;
+}
+.stops {
+  color: var(--owner);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.tech {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 52rem) {
+  .tech {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
+.tech dl {
+  margin: 0;
+}
+.tech dl > div {
+  padding-block: 0.4rem;
+}
+.tech dt {
+  font-weight: 600;
+}
+.tech dd {
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.actions .small {
+  align-self: center;
+}
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+/* The comparison table. On a phone each row becomes a block, so nothing hides behind a sideways scroll. */
+
+.compare th[scope="row"] {
+  width: 15rem;
+  white-space: normal;
+}
+.compare .thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+.compare .thumb span,
+.compare .out {
+  display: block;
+}
+.compare .out {
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+@media (max-width: 47.99rem) {
+  .table-scroll.compare table,
+  .compare tbody {
+    display: block;
+    min-width: 0;
+  }
+  .compare thead {
+    display: none;
+  }
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+    border-bottom: 0;
+  }
+  .compare tr + tr {
+    border-top: 1px solid var(--line);
+  }
+  .compare td {
+    padding-top: 0;
+  }
+  .compare td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--slate);
+    font-size: 0.9rem;
+  }
+}
+
 /* Pages with an "on this page" column */
 
 .with-toc {
@@ -744,10 +1208,8 @@ pre code {
   margin-top: 1rem;
 }
 .toc p {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--slate);
   margin-bottom: 0.4rem;
 }
@@ -846,11 +1308,8 @@ tbody tr:last-child > * {
   border-bottom: 0;
 }
 thead th {
-  font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--slate);
   background: var(--paper-2);
   white-space: nowrap;
@@ -1004,9 +1463,23 @@ main ol:not([class]) > li {
 @media print {
   .site-header nav,
   .skip,
-  .actions,
-  .toc {
+  .toc,
+  .next {
     display: none;
+  }
+  .fold::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  .actions a::after,
+  .links a::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+  }
+  .work,
+  figure.shot,
+  .steps > li {
+    break-inside: avoid;
   }
   body {
     background: #fff;

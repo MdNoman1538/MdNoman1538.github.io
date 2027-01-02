@@ -1,4 +1,5 @@
-import { projectList } from '../content.mjs';
+import { PROJECTS } from '../projects/index.mjs';
+import { row } from '../projects/render.mjs';
 
 export default {
   path: '/projects/',
@@ -7,10 +8,16 @@ export default {
   description:
     'The AI build playbook, the Oulun Arctic Tigers club website, PR World, projectViewer, Finland Road Risk Intelligence, AI-Driven Development Learning, FarmAI and my M.Sc. thesis: what each one does and how it was built.',
   body: `
-<h1>Projects</h1>
-<p class="lead">My public projects are built with Claude Code under the method described on <a href="/how-i-work.html">How I build</a>. Each page shows the architecture, the decisions and the numbers, with links to the evidence in the repository. The club website and FarmAI have private code, so their pages describe them without it.</p>
-
-${projectList('full')}
+<h1>Projects, side by side</h1>
+<p class="lead">How each app was built, and what kept the agent's work in check. The <a href="/projects/ai-build-playbook.html">AI build playbook</a> is the method behind them, and <a href="/projects/farmai.html">FarmAI</a> is an internal product at Chembiotech.</p>
+<div class="table-scroll compare" tabindex="0" role="region" aria-label="How each app was built">
+<table>
+<thead><tr><th scope="col">Project</th><th scope="col">How it was built</th><th scope="col">Steers the agent</th><th scope="col">Checks the agent</th></tr></thead>
+<tbody>
+${PROJECTS.filter((p) => p.built?.harness).map(row).join('\n')}
+</tbody>
+</table>
+</div>
 
 <h2>Earlier work</h2>
 <ul class="project-list">
