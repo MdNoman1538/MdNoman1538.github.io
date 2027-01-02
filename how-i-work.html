@@ -27,7 +27,7 @@
 <div class="with-toc">
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
-<ul><li><a href="#stages">Six stages</a></li><li><a href="#feature">One feature, start to finish</a></li><li><a href="#quality">Quality</a></li><li><a href="#governance">Governance</a></li><li><a href="#safety">Safety</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li></ul>
+<ul><li><a href="#stages">Six stages</a></li><li><a href="#feature">One feature, start to finish</a></li><li><a href="#harness">The harness</a></li><li><a href="#quality">Quality</a></li><li><a href="#governance">Governance</a></li><li><a href="#safety">Safety</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li></ul>
 </nav>
 <div>
 <h1>How I build</h1>
@@ -130,6 +130,28 @@
 </table>
 </div>
 <p>No agent reviews its own work. The implementer writes the tests and the code. A code reviewer and a requirements verifier read every change. For screens, a blind reviewer sees only the requirement and the running feature, never the code.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
+</section>
+
+<section id="harness">
+<h2>The harness</h2>
+<p>A coding agent is a model and everything around it: the instructions it reads, the tools it can use and the checks its work has to pass. The part around the model is called the harness, and building it is called harness engineering. When agents write the code, this is a large part of my engineering work.</p>
+<p>The harness works at two moments. Some parts steer the agent before it acts, and others check the result afterwards. I take that split from <a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler's article on harness engineering</a>. These are the parts I use:</p>
+<p><strong>Before the agent acts</strong></p>
+<ul>
+<li><strong>Written rules:</strong> The agent reads CLAUDE.md first: the design rules, the workflow and what it must ask me about. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Project memory:</strong> The roadmap, the status file, the decision records and the devlog tell a new session where the work stands. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/docs">docs/</a></li>
+<li><strong>Roles and procedures:</strong> Each agent on the build team has a model, an effort level and a written procedure for its role. <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">playbook, stage 3</a></li>
+<li><strong>Skills:</strong> The projectViewer plugin gives Claude Code step-by-step instructions for setting the tool up and using it. <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin/skills">plugin/skills/</a></li>
+</ul>
+<p><strong>After the agent acts</strong></p>
+<ul>
+<li><strong>Hooks:</strong> Claude Code hooks put each of the agent's edits on the map of the code as it happens. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/plugin/hooks/hooks.json">hooks.json</a></li>
+<li><strong>Automated checks:</strong> Pre-commit hooks, tests and CI give the same answer every time and need no model. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml">ci.yml</a></li>
+<li><strong>Review agents:</strong> Agents that did not write the change check the code and the requirements. <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">playbook, stage 4</a></li>
+<li><strong>Final approval:</strong> I read the whole diff before anything is merged. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/pull_request_template.md">pull_request_template.md</a></li>
+</ul>
+<p>In the playbook the harness is built in stage 3, before any product code. Every automated gate has to be seen refusing a bad change before it is trusted. In stage 4 the harness learns from the work: when reviews raise the same kind of finding twice, it goes on a list that every implementer reads, and later into the written procedure for that role.</p>
 <p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
 </section>
 

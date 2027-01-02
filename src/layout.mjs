@@ -27,6 +27,9 @@ export const LIVE = {
   at: 'https://oulunarctictigers.com/', // the club's own server; the repository is private
 };
 
+// Where the site takes the term "harness engineering" from (Birgitta Böckeler, April 2026).
+export const HARNESS_ARTICLE = 'https://martinfowler.com/articles/harness-engineering.html';
+
 // A stage of the playbook, by number. The playbook opens the stage named in the address.
 export const stage = (n) => `${LIVE.pb}#stage-${n}`;
 
