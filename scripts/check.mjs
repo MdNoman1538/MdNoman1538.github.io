@@ -1,9 +1,12 @@
 // Checks the generated pages: every internal link and asset exists, every #anchor exists,
-// no page repeats an id, every page has exactly one h1, and no page uses a long dash
-// (CLAUDE.md, content rule 4). Exits 1 on any problem.
-import { existsSync, readFileSync } from 'node:fs';
+// no page repeats an id, every page has exactly one h1, every screenshot is described, sized and light,
+// and no page uses a long dash (CLAUDE.md, content rule 4). Exits 1 on any problem.
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { ROOT, pages } from './build.mjs';
+
+// The largest size in KB for a screenshot, by width.
+const IMAGE_KB = { '360w': 40, '720w': 70, '1440w': 120, '2160w': 200 };
 
 const problems = [];
 const cache = new Map();
@@ -43,6 +46,19 @@ for (const page of pages) {
   for (const id of ids(html)) {
     if (seen.has(id)) problems.push(`${rel}: id "${id}" is used more than once`);
     seen.add(id);
+  }
+
+  // Screenshots: described, sized (so the page does not jump) and light enough to load.
+  for (const [tag] of html.matchAll(/<img [^>]*>/g)) {
+    for (const attr of ['alt', 'width', 'height']) {
+      if (!new RegExp(`\\s${attr}="[^"]+"`).test(tag)) problems.push(`${rel}: an image has no ${attr}: ${tag.slice(0, 90)}`);
+    }
+    for (const candidate of (tag.match(/srcset="([^"]*)"/)?.[1] || '').split(', ').filter(Boolean)) {
+      const [src, width] = candidate.split(' ');
+      const target = resolve(rel, src);
+      if (!existsSync(join(ROOT, target))) problems.push(`${rel}: ${target} does not exist`);
+      else if (statSync(join(ROOT, target)).size > IMAGE_KB[width] * 1024) problems.push(`${target} is over ${IMAGE_KB[width]} KB`);
+    }
   }
 
   for (const [, attr, value] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {

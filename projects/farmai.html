@@ -11,6 +11,8 @@
 <meta property="og:title" content="FarmAI | Md Abdullah Al Noman">
 <meta property="og:description" content="IoT monitoring and alerting for fish and poultry farms at Chembiotech, where I am the system architect. A high-level view.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/farmai.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/arctic-tigers/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,26 +22,16 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>FarmAI</h1>
-<p class="lead">IoT monitoring and alerting for fish and poultry farms, built at Chembiotech, where I'm the system architect. FarmAI is an internal product, so this page stays at a high level.</p>
-<dl class="facts">
-<dt>Role</dt><dd>Software Architect and Developer, 2026 to present</dd>
-<dt>Stack</dt><dd>.NET 10, ASP.NET Core, PostgreSQL and TimescaleDB, RabbitMQ with MassTransit, React and TypeScript, Kubernetes</dd>
-</dl>
+<p class="lead">IoT monitoring and alerting for fish and poultry farms. I'm the system architect.</p>
+<p class="actions">
 
-<h2>What it does</h2>
-<ul>
-<li>Turns sensor readings into alerts that reach farm staff within 60 seconds.</li>
-<li>Escalates across mobile push, WhatsApp, SMS and voice calls, with a fallback that still works when the server is down.</li>
-<li>In poultry houses, an edge gateway analyzes standard and thermal camera video on site, so flock movement and heat become ordinary readings on the same alert path.</li>
-</ul>
-
-<h2>Architecture at a glance</h2>
+<span class="small">Internal product, so a diagram stands in for screenshots.</span></p>
 <figure class="diagram" id="farmai-glance">
 <div class="diagram-scroll" tabindex="0" aria-label="FarmAI at a glance (simplified) (scrolls sideways on small screens)">
 <svg viewBox="0 0 1000 290" style="min-width:800px;max-width:1000px" role="img" aria-labelledby="farmai-glance-t farmai-glance-d" xmlns="http://www.w3.org/2000/svg">
@@ -70,19 +62,51 @@
 <figcaption>Simplified. One .NET 10 codebase, organized as a modular monolith and deployed as five hosts: API and web, ingestion, evaluation, notification, and jobs.</figcaption>
 </figure>
 
-<h2>Delivery and testing, as designed</h2>
+<section id="what" class="split">
+<div>
+<h2>What it does</h2>
 <ul>
-<li>GitHub Actions builds, tests, scans and signs every change. Argo CD deploys it from Git with Helm on Kubernetes.</li>
-<li>.NET Aspire for local development.</li>
-<li>Architecture tests in CI keep the module boundaries in place.</li>
-<li>Unit, integration and end-to-end tests with xUnit, Testcontainers and Playwright.</li>
+<li>Turns sensor readings into alerts, designed to reach farm staff within 60 seconds.</li>
+<li>Escalates from push to WhatsApp, SMS and voice call, with a fallback for when the server is down.</li>
+<li>Analyzes standard and thermal camera video on site in poultry houses.</li>
 </ul>
+</div>
+<dl class="glance side">
+<div><dt>My role</dt><dd>Software Architect and Developer, 2026 to present</dd></div>
+<div><dt>I answer for</dt><dd>The codebase, the test suite and the releases</dd></div>
+</dl>
+</section>
 
-<h2>My part</h2>
-<ul>
-<li>I lead the architecture and wrote the versioned architecture and technology specification, with 41 C4, UML and data-model diagrams. It is the reference for the developers and for Claude.</li>
-<li>I'm responsible for the codebase, the test suite, automated testing and product releases.</li>
-</ul>
+
+<section id="built">
+<h2>How this one was built</h2>
+<p>I wrote the versioned architecture specification, with 41 diagrams. It is the reference for the developers and for Claude.</p>
+
+
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">.NET 10 and ASP.NET Core, PostgreSQL and TimescaleDB, RabbitMQ and MassTransit, React and TypeScript and 6 more</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>Backend</h4>
+<dl><div><dt>.NET 10 and ASP.NET Core</dt><dd>One codebase, deployed as five hosts</dd></div><div><dt>PostgreSQL and TimescaleDB</dt><dd>Sensor readings over time</dd></div><div><dt>RabbitMQ and MassTransit</dt><dd>Messages between devices and hosts</dd></div></dl></div>
+<div><h4>Frontend</h4>
+<dl><div><dt>React and TypeScript</dt><dd>The web app</dd></div></dl></div>
+<div><h4>Testing, as designed</h4>
+<dl><div><dt>xUnit and Testcontainers</dt><dd>Unit and integration tests</dd></div><div><dt>Playwright</dt><dd>End-to-end tests</dd></div><div><dt>Architecture tests</dt><dd>Keep the module boundaries in place</dd></div></dl></div>
+<div><h4>Delivery, as designed</h4>
+<dl><div><dt>GitHub Actions</dt><dd>Builds, tests, scans and signs every change</dd></div><div><dt>Argo CD, Helm and Kubernetes</dt><dd>Deployment from Git</dd></div><div><dt>.NET Aspire</dt><dd>Local development</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+
+
+
+<nav class="next" aria-label="Other projects">
+<a href="/projects/ai-build-playbook.html">Previous: AI build playbook</a>
+<a href="/projects/arctic-tigers.html">Next: Oulun Arctic Tigers</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

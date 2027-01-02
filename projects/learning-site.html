@@ -11,6 +11,8 @@
 <meta property="og:title" content="AI-Driven Development Learning | Md Abdullah Al Noman">
 <meta property="og:description" content="A public site that teaches the reasoning behind real projects built with an AI coding agent. Its records are imported from the project repositories, and the build fails on any gap.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/learning-site.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/learning-site/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,20 +22,109 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>AI-Driven Development Learning</h1>
-<p class="lead">A public site that teaches the reasoning behind my projects: the architecture, the decisions and the trade-offs, and how they were built with an AI coding agent.</p>
-<dl class="facts">
-<dt>Built</dt><dd>November 2026</dd>
-<dt>Stack</dt><dd>Astro, Starlight, React, TypeScript, GitHub Actions</dd>
-<dt>Live</dt><dd><a href="https://mdnoman1538.github.io/ai-driven-development-learning/">mdnoman1538.github.io/ai-driven-development-learning</a></dd>
-<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/ai-driven-development-learning">github.com/MdNoman1538/ai-driven-development-learning</a></dd>
-</dl>
+<p class="lead">The architecture, decisions and trade-offs behind my projects, and how they were built with an AI coding agent.</p>
+<p class="actions"><a class="button" href="https://mdnoman1538.github.io/ai-driven-development-learning/">Visit the site</a>
+<a class="button secondary" href="https://github.com/MdNoman1538/ai-driven-development-learning">Code on GitHub</a>
+</p>
+<figure class="shot"><a href="/assets/shots/learning-site/main-2160.webp"><img src="/assets/shots/learning-site/main-1440.webp" srcset="/assets/shots/learning-site/main-720.webp 720w, /assets/shots/learning-site/main-1440.webp 1440w, /assets/shots/learning-site/main-2160.webp 2160w" sizes="(min-width: 70rem) 66rem, calc(100vw - 2.5rem)" width="1440" height="900" fetchpriority="high" decoding="async" alt="Road Risk overview page with the problem, the goal and counts of decisions and walkthroughs"></a><figcaption>The overview of one project.</figcaption></figure>
 
+<section id="what" class="split">
+<div>
+<h2>What it does</h2>
+<ul>
+<li>Walks through each system: architecture, code, algorithms and design patterns.</li>
+<li>Shows a decision as a question first. You pick, then see what was chosen and why.</li>
+<li>Imports decision records, devlogs and status files unchanged from the projects.</li>
+</ul>
+</div>
+<dl class="glance side">
+<div><dt>Built</dt><dd>November 2026</dd></div>
+<div><dt>Covers</dt><dd>Road Risk, projectViewer and the site itself</dd></div>
+<div><dt>Source</dt><dd>Public repositories only</dd></div>
+</dl>
+</section>
+<div class="shots">
+<figure class="shot"><a href="/assets/shots/learning-site/home-2160.webp"><img src="/assets/shots/learning-site/home-1440.webp" srcset="/assets/shots/learning-site/home-720.webp 720w, /assets/shots/learning-site/home-1440.webp 1440w, /assets/shots/learning-site/home-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="Home page of the learning site"></a><figcaption>The home page.</figcaption></figure>
+</div>
+
+<section id="built">
+<h2>How this one was built</h2>
+<p>I asked for it because I was not learning from fast builds. It refuses to publish if a decision is left unexplained.</p>
+<details class="fold" id="playbook" open>
+<summary><h3>Its AI playbook</h3><span class="peek">6 steps, from need to version 2</span></summary>
+<div class="fold-body">
+<ol class="steps">
+<li class="is-done">
+<div><h4>1. Say what is missing</h4><p class="small"><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/devlog/2026-11-22-building-the-learning-app.md">devlog</a></p></div>
+<p>Proposed doing less and explaining more, in a site of its own.</p>
+<p class="mine"><strong>I decided</strong> I was not learning in the fast workflow. I wanted the reasoning, not the code.</p>
+</li>
+<li class="is-done">
+<div><h4>2. Choose the stack</h4><p class="small"><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0001-static-site-astro-starlight.md">ADR-0001</a></p></div>
+<p>Compared five options on paper before building.</p>
+
+</li>
+<li class="is-done">
+<div><h4>3. Prove the riskiest part</h4></div>
+<p>Built a throwaway skeleton first. It caught a breaking change at once.</p>
+
+</li>
+<li class="is-done">
+<div><h4>4. Import and teach</h4><p class="small"><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0002-imported-records-and-typed-teaching-layer.md">ADR-0002</a></p></div>
+<p>Imported the records unchanged, then wrote the teaching layer on top.</p>
+
+</li>
+<li class="is-done">
+<div><h4>5. Build the checks</h4></div>
+<p>Broke a snippet, a reference and a constant on purpose, to see each check fail.</p>
+
+</li>
+<li class="is-done">
+<div><h4>6. Version 2, after use</h4><p class="small"><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/devlog/2026-11-22-version-2-code-level-learning.md">devlog</a></p></div>
+<p>Added code walkthroughs and learning paths that follow each project.</p>
+<p class="mine"><strong>I decided</strong> One project at a time, and every acronym written out.</p>
+</li>
+</ol>
+</div>
+</details>
+<details class="fold" id="harness">
+<summary><h3>The harness around the agent</h3><span class="peek">CLAUDE.md, Imported records, Coverage check and 2 more</span></summary>
+<div class="fold-body">
+<div class="pillars">
+<div class="pillar"><h4>Before the agent acts</h4>
+<ul>
+<li><strong>CLAUDE.md</strong><br>How the site works, and when a change counts as done. <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Imported records</strong><br>Facts come from the repositories. The agent may not edit them. <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/sources.config.json">sources.config.json</a></li>
+</ul></div>
+<div class="pillar"><h4>After the agent acts</h4>
+<ul>
+<li><strong>Coverage check</strong> <span class="stops">can stop a change</span><br>Fails if a tool or a decision has no explanation, or a code snippet no longer matches its source. <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/scripts/check-coverage.mjs">check-coverage.mjs</a></li>
+<li><strong>Privacy guard</strong> <span class="stops">can stop a change</span><br>Refuses records with home folder paths or email addresses. <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0004-public-content-rules.md">ADR-0004</a></li>
+<li><strong>CI</strong> <span class="stops">can stop a change</span><br>Coverage, types and build, then publishing. <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/.github/workflows/deploy.yml">deploy.yml</a></li>
+</ul></div>
+</div>
+</div>
+</details>
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">Astro and Starlight, React, TypeScript and Zod, Sync script and 2 more</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>Site</h4>
+<dl><div><dt>Astro and Starlight</dt><dd>Static pages with navigation and search</dd></div><div><dt>React</dt><dd>Interactive parts, only where they teach</dd></div><div><dt>TypeScript and Zod</dt><dd>Every teaching card has a checked shape</dd></div></dl></div>
+<div><h4>Content and delivery</h4>
+<dl><div><dt>Sync script</dt><dd>Imports records, dependencies and CI facts</dd></div><div><dt>Python ast</dt><dd>Reads code for the references</dd></div><div><dt>GitHub Actions and Pages</dt><dd>Checks, builds and publishes</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+<section id="flow">
 <h2>How it stays accurate</h2>
 <figure class="diagram" id="ls-flow">
 <div class="diagram-scroll" tabindex="0" aria-label="AI-Driven Development Learning: how the site stays accurate (scrolls sideways on small screens)">
@@ -61,16 +152,13 @@
 </div>
 <figcaption>What is merged in a project is what gets taught. Nothing in the records or facts is typed by hand.</figcaption>
 </figure>
-<ul>
-<li>Records such as ADRs, devlogs, roadmaps and status files are imported unchanged from the projects' public repositories. To correct one, I fix the source project and sync again.</li>
-<li>Facts such as dependencies, CI jobs and history are generated, never typed by hand.</li>
-<li>The coverage check fails the build if a dependency has no tool card, an ADR has no decision card, or a link points at nothing.</li>
-<li>Code shown on the site is copied from the source, and the build checks it word for word.</li>
-<li>Only public repositories are used, and no personal data, local paths or secrets are published. The sync enforces part of this.</li>
-</ul>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/sources.config.json"><code>sources.config.json</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/.github/workflows/deploy.yml"><code>deploy.yml</code></a></p>
-
-<h2>Decisions</h2>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a>, <a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/sources.config.json"><code>sources.config.json</code></a></p>
+</section>
+<section id="more">
+<h2>More detail</h2>
+<details class="fold" id="decisions">
+<summary><h3>Decisions</h3><span class="peek">8 decision records</span></summary>
+<div class="fold-body">
 <ol>
 <li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0001-static-site-astro-starlight.md">A static site built with Astro and Starlight, interactive only where it teaches</a></li>
 <li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0002-imported-records-and-typed-teaching-layer.md">Two layers: imported records and a typed teaching layer</a></li>
@@ -81,6 +169,14 @@
 <li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0007-code-level-teaching-verified-against-source.md">Code-level teaching, read from the code and verified against it</a></li>
 <li><a href="https://github.com/MdNoman1538/ai-driven-development-learning/blob/main/docs/decisions/0008-stage-aligned-learning-paths.md">Learning aligned with each project's development stages</a></li>
 </ol>
+</div>
+</details>
+</section>
+
+<nav class="next" aria-label="Other projects">
+<a href="/projects/road-risk.html">Previous: Finland Road Risk Intelligence</a>
+<a href="/projects/ai-build-playbook.html">Next: AI build playbook</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

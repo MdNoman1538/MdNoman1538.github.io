@@ -11,6 +11,8 @@
 <meta property="og:title" content="Finland Road Risk Intelligence | Md Abdullah Al Noman">
 <meta property="og:description" content="Twelve years of Finnish road crashes in a spatial DuckDB database, a risk API and a bilingual map dashboard, being rebuilt into an offline in-car risk alert system.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/road-risk.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/road-risk/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,32 +22,118 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>Finland Road Risk Intelligence</h1>
-<p class="lead">Twelve years of Finnish road crashes in a spatial database, with a risk API and a map dashboard in Finnish and English. I'm now rebuilding it, phase by phase, into an offline road-risk alert system that runs in the car.</p>
-<dl class="facts">
-<dt>Built</dt><dd>November 2026. Phase 0 is in progress.</dd>
-<dt>Stack</dt><dd>Python 3.12, DuckDB with the spatial extension, FastAPI, Streamlit and Folium, uv</dd>
-<dt>Data</dt><dd>Väylävirasto open crash data, CC BY 4.0</dd>
-<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence">github.com/MdNoman1538/Finland-Road-Risk-Intelligence</a></dd>
+<p class="lead">Twelve years of Finnish road crashes, with a risk score for any point on the map. I am rebuilding it, phase by phase, into an offline alert system for the car.</p>
+<p class="actions"><a class="button" href="https://finland-road-risk-dashboard.onrender.com/">Open the map</a>
+<a class="button secondary" href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence">Code on GitHub</a>
+<span class="small">Free hosting: the first visit can take a minute.</span></p>
+<figure class="shot"><a href="/assets/shots/road-risk/main-2160.webp"><img src="/assets/shots/road-risk/main-1440.webp" srcset="/assets/shots/road-risk/main-720.webp 720w, /assets/shots/road-risk/main-1440.webp 1440w, /assets/shots/road-risk/main-2160.webp 2160w" sizes="(min-width: 70rem) 66rem, calc(100vw - 2.5rem)" width="1440" height="900" fetchpriority="high" decoding="async" alt="Dashboard with a risk score of 57.8, a map of central Oulu and a chart of crash severity"></a><figcaption>Central Oulu in the live dashboard. Map data from OpenStreetMap contributors.</figcaption></figure>
 
-<dt>Hosting</dt><dd>Dashboard on Streamlit Community Cloud (<a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/streamlit_app.py"><code>streamlit_app.py</code></a>), API on Vercel (<a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/deploy/vercel/README.md"><code>deploy/vercel/</code></a>)</dd>
-</dl>
-
-<h2>The data</h2>
-<p>180,734 crashes and 309,834 participant records from 2014 to 2025, merged from two schema eras and three text encodings by one reproducible pipeline. Looking hard at the data changed the design:</p>
+<section id="what" class="split">
+<div>
+<h2>What it does</h2>
 <ul>
-<li>No year records the time of day, so lighting comes from the sun position instead of the clock (ADR-0002).</li>
-<li>The source reuses crash IDs across years for different crashes, so the key is the year and the ID together (ADR-0008).</li>
-<li>"Missing" was written eight different ways. Cleaning rules in code now turn all of them into NULL, and the database is rebuilt from raw files, never edited by hand.</li>
-<li>173 crashes without coordinates are kept in a rejects table with the reason, not dropped silently.</li>
+<li>Scores the risk of any point from the crashes around it: severity, age and distance.</li>
+<li>Filters by region, municipality, winter surface and road user, and jumps to the worst spots.</li>
+<li>Gives the same scores through an API, for a point or a route.</li>
 </ul>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></p>
+</div>
+<dl class="glance side">
+<div><dt>Data</dt><dd>Väylävirasto open crash data, 2014 to 2025, CC BY 4.0</dd></div>
+<div><dt>Languages</dt><dd>Finnish and English</dd></div>
+<div><dt>Status</dt><dd>Phase 0 of the rebuild is in progress</dd></div>
+</dl>
+</section>
+<div class="shots">
+<figure class="shot"><a href="/assets/shots/road-risk/finnish-2160.webp"><img src="/assets/shots/road-risk/finnish-1440.webp" srcset="/assets/shots/road-risk/finnish-720.webp 720w, /assets/shots/road-risk/finnish-1440.webp 1440w, /assets/shots/road-risk/finnish-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="The same dashboard in Finnish and in dark mode"></a><figcaption>The same view in Finnish. Map data from OpenStreetMap contributors.</figcaption></figure>
+</div>
 
+<section id="built">
+<h2>How this one was built</h2>
+<p>It began as a prototype. Rules, tests and CI went around it before the rebuild started.</p>
+<details class="fold" id="playbook" open>
+<summary><h3>Its AI playbook</h3><span class="peek">7 steps, from review to in the car</span></summary>
+<div class="fold-body">
+<ol class="steps">
+<li class="is-done">
+<div><h4>1. Review the prototype</h4><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/devlog/2026-11-21-repo-review-and-planning.md">devlog, review</a></p></div>
+<p>Read all the code and checked the data. Found that counting crashes does not measure risk.</p>
+<p class="mine"><strong>I decided</strong> Lighting matters more than the clock. That became a design rule.</p>
+</li>
+<li class="is-done">
+<div><h4>2. Write the rules</h4><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0001-llm-is-not-the-risk-decision-maker.md">ADR-0001</a></p></div>
+<p>Drafted the workflow, the decision records and CLAUDE.md. First rule: the LLM never decides on risk.</p>
+
+</li>
+<li class="is-done">
+<div><h4>3. Tests and CI</h4><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/devlog/2026-11-21-phase-0-workflow.md">devlog, phase 0</a></p></div>
+<p>Locked the dependencies and added tests, pre-commit hooks and CI. Main was then protected.</p>
+
+</li>
+<li class="is-done">
+<div><h4>4. Fix, test first</h4></div>
+<p>Reproduced the failure of a fresh server in a test, then fixed it. Lookups went from 78 ms to 15 ms.</p>
+
+</li>
+<li class="is-done">
+<div><h4>5. Clean the data</h4><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0008-crash-key-and-missing-values.md">ADR-0008</a></p></div>
+<p>Put the cleaning rules in code and rebuilt the database from the raw files.</p>
+<p class="mine"><strong>I decided</strong> No cleaning by hand. Write code and run it.</p>
+</li>
+<li class="is-done">
+<div><h4>6. Put it online</h4><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/render.yaml">render.yaml</a></p></div>
+<p>Set up hosting for the dashboard and the API.</p>
+
+</li>
+<li class="is-not-run">
+<div><h4>7. In-car alerts</h4><p class="small">Planned, in phases.</p><p class="small"><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/roadmap.md">roadmap.md</a></p></div>
+<p>Risk per road segment, live conditions, then alerts without internet.</p>
+
+</li>
+</ol>
+</div>
+</details>
+<details class="fold" id="harness">
+<summary><h3>The harness around the agent</h3><span class="peek">CLAUDE.md, Project memory, Streamlit skill and 4 more</span></summary>
+<div class="fold-body">
+<div class="pillars">
+<div class="pillar"><h4>Before the agent acts</h4>
+<ul>
+<li><strong>CLAUDE.md</strong><br>Five design rules the agent may not break, and the facts about the data it must remember. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Project memory</strong><br>Roadmap, status, eight decision records and a devlog. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/docs">docs/</a></li>
+<li><strong>Streamlit skill</strong><br>Written guidance for building the dashboard. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/.claude/skills">.claude/skills/</a></li>
+</ul></div>
+<div class="pillar"><h4>After the agent acts</h4>
+<ul>
+<li><strong>Pre-commit</strong> <span class="stops">can stop a change</span><br>Lint, format, lock file, no keys, no commits to main. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/.pre-commit-config.yaml">.pre-commit-config.yaml</a></li>
+<li><strong>Tests and CI</strong> <span class="stops">can stop a change</span><br>117 tests on every pull request, against a checksum-verified database. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/.github/workflows/ci.yml">ci.yml</a></li>
+<li><strong>Layout tests</strong> <span class="stops">can stop a change</span><br>Fail when a moved file points at the wrong folder. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/tests/test_project_layout.py">test_project_layout.py</a></li>
+<li><strong>My review</strong> <span class="stops">can stop a change</span><br>I read the whole diff. Claude Code gives a second opinion. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0005-ai-code-review-strategy.md">ADR-0005</a></li>
+</ul></div>
+</div>
+</div>
+</details>
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">DuckDB, Python 3.12, uv, FastAPI and 5 more</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>Data</h4>
+<dl><div><dt>DuckDB</dt><dd>Crash database with a spatial index</dd></div><div><dt>Python 3.12</dt><dd>Merges two file formats and three text encodings</dd></div><div><dt>uv</dt><dd>The same locked versions everywhere</dd></div></dl></div>
+<div><h4>App</h4>
+<dl><div><dt>FastAPI</dt><dd>Risk for a point or a route</dd></div><div><dt>Streamlit</dt><dd>The dashboard</dd></div><div><dt>Folium</dt><dd>The clickable map</dd></div></dl></div>
+<div><h4>Delivery</h4>
+<dl><div><dt>GitHub Actions</dt><dd>Lint, lock files and tests</dd></div><div><dt>GitHub Releases</dt><dd>The database as a versioned file</dd></div><div><dt>Render and Vercel</dt><dd>Hosting for the dashboard and the API</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+<section id="architecture">
 <h2>Architecture today</h2>
 <figure class="diagram" id="rr-modules">
 <div class="diagram-scroll" tabindex="0" aria-label="Finland Road Risk Intelligence: modules today (scrolls sideways on small screens)">
@@ -68,7 +156,9 @@
 </div>
 <figcaption>Dependencies point one way. Nothing in core or scoring imports the API or the dashboard (ADR-0006).</figcaption>
 </figure>
+</section>
 
+<section id="target">
 <h2>Where it is going</h2>
 <p>Counting crashes inside a radius does not measure risk. The next phases estimate risk per road segment, relative to traffic, and conditioned on the lighting, surface and weather right now. The car will use precomputed risk tiles in memory rather than live database queries (ADR-0003).</p>
 <figure class="diagram" id="rr-target">
@@ -94,9 +184,26 @@
 </div>
 <figcaption>From Phase 5 onward. Scoring and alerting are deterministic or calibrated statistical code. The LLM never sits on this path (ADR-0001).</figcaption>
 </figure>
-
-<h2>Roadmap</h2>
-<p>Each phase ends with an exit criterion that can be checked.</p>
+</section>
+<section id="more">
+<h2>More detail</h2>
+<details class="fold" id="data">
+<summary><h3>What the data taught me</h3><span class="peek">No time of day, reused IDs, eight ways to write "missing"</span></summary>
+<div class="fold-body">
+<p>180,734 crashes and 309,834 participant records from 2014 to 2025, merged from two schema eras and three text encodings by one reproducible pipeline. Looking hard at the data changed the design:</p>
+<ul>
+<li>No year records the time of day, so lighting comes from the sun position instead of the clock (ADR-0002).</li>
+<li>The source reuses crash IDs across years for different crashes, so the key is the year and the ID together (ADR-0008).</li>
+<li>"Missing" was written eight different ways. Cleaning rules in code now turn all of them into NULL, and the database is rebuilt from raw files, never edited by hand.</li>
+<li>173 crashes without coordinates are kept in a rejects table with the reason, not dropped silently.</li>
+</ul>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></p>
+</div>
+</details>
+<details class="fold" id="roadmap">
+<summary><h3>Roadmap</h3><span class="peek">11 phases, 10 with an exit criterion</span></summary>
+<div class="fold-body">
+<p>A phase ends when its exit criterion is met. The last one has none yet.</p>
 <ol start="0">
 <li><strong>Engineering foundations.</strong> CI green on a clean machine, one-command setup, main protected. In progress.</li>
 <li><strong>Data foundation v2.</strong> Every crash has a road-segment ID.</li>
@@ -111,8 +218,11 @@
 <li><strong>Industry readiness.</strong></li>
 </ol>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/roadmap.md"><code>docs/roadmap.md</code></a></p>
-
-<h2>Decisions</h2>
+</div>
+</details>
+<details class="fold" id="decisions">
+<summary><h3>Decisions</h3><span class="peek">8 decision records</span></summary>
+<div class="fold-body">
 <ol>
 <li><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0001-llm-is-not-the-risk-decision-maker.md">The LLM is not the risk decision-maker</a></li>
 <li><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0002-lighting-from-sun-position-instead-of-clock-time.md">Lighting from the sun position instead of clock time</a></li>
@@ -123,9 +233,11 @@
 <li><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0007-database-as-versioned-release-asset.md">The crash database is a versioned release asset, pinned by a lock file</a></li>
 <li><a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/decisions/0008-crash-key-and-missing-values.md">Crashes keyed by (year, accident_id); missing values are NULL; cleaning is code</a></li>
 </ol>
-
-<h2>Quality and measurements</h2>
-<p>117 tests run on every pull request, and main only accepts changes with green CI. The crash database is a GitHub release asset pinned by a checksum in a lock file, so CI and every developer test against exactly the same data.</p>
+</div>
+</details>
+<details class="fold" id="measurements">
+<summary><h3>Measurements</h3><span class="peek">From 78 ms to 15 ms per lookup</span></summary>
+<div class="fold-body">
 <p>Point-risk lookups, measured on an Apple M3 with 16 GB: the median of 25 lookups at five Finnish city points.</p>
 <div class="table-scroll">
 <table>
@@ -139,6 +251,20 @@
 </table>
 </div>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/docs/project-status.md"><code>project-status.md</code></a>, <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/.github/workflows/ci.yml"><code>ci.yml</code></a></p>
+</div>
+</details>
+</section>
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+<li>The score counts crashes around a point. It does not yet account for traffic, so busy roads look worse than they are.</li>
+<li>The in-car system does not exist yet.</li>
+</ul>
+</section>
+<nav class="next" aria-label="Other projects">
+<a href="/projects/project-viewer.html">Previous: projectViewer</a>
+<a href="/projects/learning-site.html">Next: AI-Driven Development Learning</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

@@ -1,10 +1,11 @@
 import { stageStrip } from '../content.mjs';
 import { diagram } from '../diagram.mjs';
-import { LIVE, SITE, commit, evidence, file, stage, tree } from '../layout.mjs';
+import { HARNESS_ARTICLE, LIVE, SITE, commit, evidence, file, stage, tree } from '../layout.mjs';
 
 const toc = [
   ['stages', 'Six stages'],
   ['feature', 'One feature, start to finish'],
+  ['harness', 'The harness'],
   ['quality', 'Quality'],
   ['governance', 'Governance'],
   ['safety', 'Safety'],
@@ -58,6 +59,25 @@ const classes = [
     'A code review and a requirements check, plus a deeper review of every few merged features together',
   ],
 ];
+
+// The harness: what surrounds the model. `when` follows the split in HARNESS_ARTICLE:
+// before the agent acts, or after it.
+const harness = [
+  ['Written rules', 'Before', 'The agent reads CLAUDE.md first: the design rules, the workflow and what it must ask me about.', 'CLAUDE.md', file('rr', 'CLAUDE.md')],
+  ['Project memory', 'Before', 'The roadmap, the status file, the decision records and the devlog tell a new session where the work stands.', 'docs/', tree('rr', 'docs')],
+  ['Roles and procedures', 'Before', 'Each agent on the build team has a model, an effort level and a written procedure for its role.', 'playbook, stage 3', stage(3)],
+  ['Skills', 'Before', 'The projectViewer plugin gives Claude Code step-by-step instructions for setting the tool up and using it.', 'plugin/skills/', tree('pv', 'plugin/skills')],
+  ['Hooks', 'After', "Claude Code hooks put each of the agent's edits on the map of the code as it happens.", 'hooks.json', file('pv', 'plugin/hooks/hooks.json')],
+  ['Automated checks', 'After', 'Pre-commit hooks, tests and CI give the same answer every time and need no model.', 'ci.yml', file('pv', '.github/workflows/ci.yml')],
+  ['Review agents', 'After', 'Agents that did not write the change check the code and the requirements.', 'playbook, stage 4', stage(4)],
+  ['Final approval', 'After', 'I read the whole diff before anything is merged.', 'pull_request_template.md', file('pv', '.github/pull_request_template.md')],
+];
+
+const harnessList = (moment) =>
+  `<ul>\n${harness
+    .filter(([, when]) => when === moment)
+    .map(([part, , what, label, href]) => `<li><strong>${part}:</strong> ${what} <a href="${href}">${label}</a></li>`)
+    .join('\n')}\n</ul>`;
 
 const checks = [
   ['Tests', 'The machine, on every commit', 'Behavior that breaks', 'Criteria nobody wrote down, and weak tests'],
@@ -139,6 +159,18 @@ ${classes.map(([c, harm, before, after]) => `<tr><th scope="row">${c}</th><td>${
 </table>
 </div>
 <p>No agent reviews its own work. The implementer writes the tests and the code. A code reviewer and a requirements verifier read every change. For screens, a blind reviewer sees only the requirement and the running feature, never the code.</p>
+${evidence(['playbook, stage 3', stage(3)], ['playbook, stage 4', stage(4)])}
+</section>
+
+<section id="harness">
+<h2>The harness</h2>
+<p>A coding agent is a model and everything around it: the instructions it reads, the tools it can use and the checks its work has to pass. The part around the model is called the harness, and building it is called harness engineering. When agents write the code, this is a large part of my engineering work.</p>
+<p>The harness works at two moments. Some parts steer the agent before it acts, and others check the result afterwards. I take that split from <a href="${HARNESS_ARTICLE}">Birgitta Böckeler's article on harness engineering</a>. These are the parts I use:</p>
+<p><strong>Before the agent acts</strong></p>
+${harnessList('Before')}
+<p><strong>After the agent acts</strong></p>
+${harnessList('After')}
+<p>In the playbook the harness is built in stage 3, before any product code. Every automated gate has to be seen refusing a bad change before it is trusted. In stage 4 the harness learns from the work: when reviews raise the same kind of finding twice, it goes on a list that every implementer reads, and later into the written procedure for that role.</p>
 ${evidence(['playbook, stage 3', stage(3)], ['playbook, stage 4', stage(4)])}
 </section>
 

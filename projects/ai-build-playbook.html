@@ -11,6 +11,8 @@
 <meta property="og:title" content="AI build playbook | Md Abdullah Al Noman">
 <meta property="og:description" content="A stage-by-stage guide to building software with AI agents and a human owner in the loop, from one prompt to a staged rollout.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/ai-build-playbook.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/ai-build-playbook/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,76 +22,106 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>AI build playbook</h1>
-<p class="lead">How a product goes from one prompt to working software with AI agents and a human in the loop. The AI does the writing. A person makes every decision.</p>
-<dl class="facts">
-<dt>Published</dt><dd>December 2026</dd>
-<dt>Form</dt><dd>One HTML page with interactive SVG diagrams, served by GitHub Pages</dd>
-<dt>Read it</dt><dd><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">mdnoman1538.github.io/FDD_ARCHITECTURE</a></dd>
-<dt>Source</dt><dd><a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE">github.com/MdNoman1538/FDD_ARCHITECTURE</a> (public to read, not open source)</dd>
-</dl>
+<p class="lead">How a product goes from one prompt to working software, with AI agents doing the writing and a person making every decision.</p>
+<p class="actions"><a class="button" href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/">Read the playbook</a>
+<a class="button secondary" href="https://github.com/MdNoman1538/FDD_ARCHITECTURE">Code on GitHub</a>
+<span class="small">Public to read, not open source.</span></p>
+<figure class="shot"><a href="/assets/shots/ai-build-playbook/main-2160.webp"><img src="/assets/shots/ai-build-playbook/main-1440.webp" srcset="/assets/shots/ai-build-playbook/main-720.webp 720w, /assets/shots/ai-build-playbook/main-1440.webp 1440w, /assets/shots/ai-build-playbook/main-2160.webp 2160w" sizes="(min-width: 70rem) 66rem, calc(100vw - 2.5rem)" width="1440" height="900" fetchpriority="high" decoding="async" alt="Overview of the playbook with six stages and the decisions that belong to the owner"></a><figcaption>Six stages. The amber blocks are decisions no agent may take.</figcaption></figure>
 
+<section id="what" class="split">
+<div>
+<h2>What it does</h2>
+<ul>
+<li>Shows for each stage who acts, what the owner decides and what comes out.</li>
+<li>Names the agents and the Claude models that do the work.</li>
+<li>Ends each stage with a checklist, and a note on what it cannot catch.</li>
+</ul>
+</div>
+<dl class="glance side">
+<div><dt>Published</dt><dd>December 2026</dd></div>
+<div><dt>Stages 1 to 4</dt><dd>Run end to end on a real project</dd></div>
+<div><dt>Stages 5 and 6</dt><dd>Not yet run end to end</dd></div>
+</dl>
+</section>
+<div class="shots">
+<figure class="shot"><a href="/assets/shots/ai-build-playbook/loop-2160.webp"><img src="/assets/shots/ai-build-playbook/loop-1440.webp" srcset="/assets/shots/ai-build-playbook/loop-720.webp 720w, /assets/shots/ai-build-playbook/loop-1440.webp 1440w, /assets/shots/ai-build-playbook/loop-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="Diagram of the build loop with its steps, agents and records"></a><figcaption>Stage 4, where each feature is tested, built, reviewed and merged.</figcaption></figure>
+<figure class="shot"><a href="/assets/shots/ai-build-playbook/agents-2160.webp"><img src="/assets/shots/ai-build-playbook/agents-1440.webp" srcset="/assets/shots/ai-build-playbook/agents-720.webp 720w, /assets/shots/ai-build-playbook/agents-1440.webp 1440w, /assets/shots/ai-build-playbook/agents-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="Diagram of the agents in stage 1 and how they are connected"></a><figcaption>Agents never talk to each other. Everything goes through the lead or a file.</figcaption></figure>
+</div>
+
+<section id="built">
+<h2>How this one was built</h2>
+
+
+
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">One HTML page, SVG, GitHub Pages</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>The guide</h4>
+<dl><div><dt>One HTML page</dt><dd>No framework and no build step</dd></div><div><dt>SVG</dt><dd>Interactive diagrams of the agents and the steps</dd></div><div><dt>GitHub Pages</dt><dd>Hosting</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+<section id="stages">
 <h2>Six stages</h2>
-<p>Each stage takes the output of the one before it, and closes only when the gate at its foot is passed.</p>
 <ol class="stages">
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 1</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-1">Inception</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-1">1. Inception</a></h3>
 <p>One prompt becomes a settled design.</p>
 </div>
 <p class="gate">Owner signs off</p>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 2</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2">Requirements and backlog</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2">2. Requirements and backlog</a></h3>
 <p>The design becomes testable requirements and an ordered backlog.</p>
 </div>
 <p class="gate">Owner signs off</p>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 3</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">Build setup</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">3. Build setup</a></h3>
 <p>The rules and the automated gates are fixed before any product code.</p>
 </div>
 <p class="gate">Owner signs off</p>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 4</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">Build loop</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">4. Build loop</a></h3>
 <p>Each feature is tested, built, reviewed and merged, one at a time.</p>
 </div>
 <p class="gate">Owner signs off</p>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 5</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5">Release</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5">5. Release</a></h3>
 <p>The product is attacked on a test environment and approved on evidence.</p>
 </div>
 <p class="gate">Go or no-go</p>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 6</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6">Deployment</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6">6. Deployment</a></h3>
 <p>The release reaches users one group at a time, with a rehearsed way back.</p>
 </div>
 <p class="gate">Owner accepts</p>
 </li>
 </ol>
-<p>For each stage the playbook shows who acts, what the owner decides, which agents and Claude models do the work, what the stage produces, and a checklist to pass before leaving it. A separate section shows how the agents of each stage are connected and what they say to each other, row by row.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/README.md"><code>README.md</code></a>, <a href="https://github.com/MdNoman1538/FDD_ARCHITECTURE/blob/main/index.html"><code>index.html</code></a></p>
-
-<h2>The rules behind it</h2>
+</section>
+<section id="more">
+<h2>More detail</h2>
+<details class="fold" id="rules">
+<summary><h3>The rules behind it</h3><span class="peek">Quality comes first, and risk sets the depth</span></summary>
+<div class="fold-body">
 <ul>
 <li><strong>Quality comes first.</strong> Every stage output is checked by reviewers that did not write it, and the documents everything else depends on are checked twice. When time or budget runs short, the work slows down. It never skips a check.</li>
 <li><strong>One chat, many agents.</strong> The owner talks to one lead agent. The lead briefs specialist agents and reads their short reports. The documents and the project state live in files, so nothing is forgotten and the main chat stays short.</li>
@@ -97,14 +129,20 @@
 <li><strong>Risk sets the depth.</strong> A script computes each issue's risk class, and the class decides how deep the issue is checked. Nobody sets or lowers it by hand.</li>
 </ul>
 <p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#overview"><code>playbook, overview</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
-
-<h2>Where it stands</h2>
-<p>I refined the method after a first real project. Stages 1 to 4 have been run end to end on that project. Stages 5 and 6 have not yet. They are built on tooling written and tested there and on established practice, and the playbook says so on those pages.</p>
-<p>Each stage also ends with a note on what it cannot catch. Model names in the playbook are as of December 2026.</p>
-<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5"><code>playbook, stage 5</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6"><code>playbook, stage 6</code></a></p>
-
-<h2>How I use it</h2>
-<p><a href="/how-i-work.html">How I build</a> walks through the same method, with the controls grouped under quality, governance, safety and security and linked to my repositories.</p>
+</div>
+</details>
+</section>
+<section id="limits">
+<h2>Limits</h2>
+<ul>
+<li>I refined the method after a first real project, which ran stages 1 to 4. Stages 5 and 6 rest on tooling tested there and on established practice. The <a href="/projects/arctic-tigers.html">club website</a> was guided by a lighter edition.</li>
+<li>Model names in the playbook are as of December 2026.</li>
+</ul>
+</section>
+<nav class="next" aria-label="Other projects">
+<a href="/projects/learning-site.html">Previous: AI-Driven Development Learning</a>
+<a href="/projects/farmai.html">Next: FarmAI</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>PR World: Seeing Is Believing | Md Abdullah Al Noman</title>
+<title>PR World | Md Abdullah Al Noman</title>
 <meta name="description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": a reviewer for pull requests written by AI agents. Every finding must cite a real line. The AI reviews, and a named person decides.">
 <link rel="canonical" href="https://mdnoman1538.github.io/projects/pr-world.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PR World: Seeing Is Believing | Md Abdullah Al Noman">
+<meta property="og:title" content="PR World | Md Abdullah Al Noman">
 <meta property="og:description" content="Junction 2026, Tieto challenge "Earned Trust in AI Code": a reviewer for pull requests written by AI agents. Every finding must cite a real line. The AI reviews, and a named person decides.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/pr-world.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/pr-world/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,24 +22,119 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
-<h1>PR World: Seeing Is Believing</h1>
-<p class="lead">AI agents now write pull requests faster than people can read them. PR World shows a reviewer what to trust before they read a single line: a map of the whole system, findings that must cite a real line, trust computed by code from test evidence, and a named person who signs. The AI never approves.</p>
-<dl class="facts">
-<dt>Built</dt><dd>November 2026, in 48 hours at the Junction hackathon</dd>
-<dt>Challenge</dt><dd>Tieto, "Earned Trust in AI Code"</dd>
-<dt>Stack</dt><dd>Python, FastAPI and SQLite. Gemini by default, with OpenAI, Anthropic or local models per role. A C# and .NET 8 test bank. A custom 2.5D viewer.</dd>
-<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/pr-world">github.com/MdNoman1538/pr-world</a></dd>
-<dt>Live</dt><dd><a href="https://pr-world-showcase.vercel.app/">The finished 12-PR run</a>, read-only</dd>
-<dt>Hosting</dt><dd>A static showcase of the finished run on Vercel (<a href="https://github.com/MdNoman1538/pr-world/blob/main/showcase/README.md"><code>showcase/</code></a>), no backend</dd>
-</dl>
-<p class="small">A reference implementation that illustrates the concept. It is not a product.</p>
+<h1>PR World</h1>
+<p class="lead">AI agents write pull requests faster than people can read them. PR World shows a reviewer what to trust before they read a single line.</p>
+<p class="actions"><a class="button" href="https://pr-world-showcase.vercel.app/">See the 12-PR run</a>
+<a class="button secondary" href="https://github.com/MdNoman1538/pr-world">Code on GitHub</a>
+</p>
+<figure class="shot"><a href="/assets/shots/pr-world/main-2160.webp"><img src="/assets/shots/pr-world/main-1440.webp" srcset="/assets/shots/pr-world/main-720.webp 720w, /assets/shots/pr-world/main-1440.webp 1440w, /assets/shots/pr-world/main-2160.webp 2160w" sizes="(min-width: 70rem) 66rem, calc(100vw - 2.5rem)" width="1440" height="900" fetchpriority="high" decoding="async" alt="Pull request 7 on the map of the bank, with the changed modules in red and the reviewer findings beside it"></a><figcaption>PR-7, loans. The reviewer found that officers could approve their own loans, a bug planted on purpose.</figcaption></figure>
 
-<h2>How a pull request is built and reviewed</h2>
+<section id="what" class="split">
+<div>
+<h2>What it does</h2>
+<ul>
+<li>Puts each pull request on a 2.5D map of the code: what changed, and everything it affects.</li>
+<li>Zooms from the whole bank down to one line, with a plain note on what the change means for customers.</li>
+<li>Six specialist reviewers work blind to each other. A finding without a real cited line is dropped.</li>
+<li>Code computes the trust level from test evidence. The AI never approves.</li>
+</ul>
+</div>
+<dl class="glance side">
+<div><dt>Built</dt><dd>In 48 hours at the Junction hackathon</dd></div>
+<div><dt>Challenge</dt><dd>Tieto, "Earned Trust in AI Code"</dd></div>
+<div><dt>Status</dt><dd>A reference implementation of the idea, not a product</dd></div>
+</dl>
+</section>
+<div class="shots">
+<figure class="shot"><a href="/assets/shots/pr-world/list-2160.webp"><img src="/assets/shots/pr-world/list-1440.webp" srcset="/assets/shots/pr-world/list-720.webp 720w, /assets/shots/pr-world/list-1440.webp 1440w, /assets/shots/pr-world/list-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="List of pull requests with verdict, trust level and findings"></a><figcaption>The run with its verdicts. Three had a planted bug. The rest of the red is the reviewer on code the agents wrote.</figcaption></figure>
+<figure class="shot"><a href="/assets/shots/pr-world/bank-2160.webp"><img src="/assets/shots/pr-world/bank-1440.webp" srcset="/assets/shots/pr-world/bank-720.webp 720w, /assets/shots/pr-world/bank-1440.webp 1440w, /assets/shots/pr-world/bank-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="The whole simulated bank as a map of connected blocks"></a><figcaption>The whole bank. Height is the amount inside, color is risk.</figcaption></figure>
+</div>
+
+<section id="built">
+<h2>How this one was built</h2>
+<p>A reviewer needs something real to review. So agents built Nordbank, a simulated bank, one pull request at a time, and other agents hid bugs in it. These are the steps each pull request went through.</p>
+<details class="fold" id="playbook" open>
+<summary><h3>Its AI playbook</h3><span class="peek">6 steps, from ticket to sign</span></summary>
+<div class="fold-body">
+<ol class="steps">
+<li class="is-done">
+<div><h4>1. Requirement</h4><p class="small"><a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/plan/prs.yaml">plan/prs.yaml</a></p></div>
+<p>One agent writes the ticket for the next pull request in the plan.</p>
+
+</li>
+<li class="is-done">
+<div><h4>2. Build</h4><p class="small"><a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/agents/agents.py">agents.py</a></p></div>
+<p>A builder writes the C# code, one commit per step.</p>
+
+</li>
+<li class="is-done">
+<div><h4>3. Hide bugs</h4><p class="small"><a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/plan/answer_key.yaml">answer_key.yaml</a></p></div>
+<p>A planter hid three defects, in PR-2, PR-7 and PR-12. The reviewer caught all three.</p>
+
+</li>
+<li class="is-done">
+<div><h4>4. Blind tests</h4><p class="small"><a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/README.md">world-v5/README.md</a></p></div>
+<p>A test agent writes tests without seeing the code. Then the real build and tests run.</p>
+
+</li>
+<li class="is-done">
+<div><h4>5. Review</h4><p class="small"><a href="https://github.com/MdNoman1538/pr-world/tree/main/ai-reviewer/backend/reviewer">reviewer/</a></p></div>
+<p>Six blind specialists, an evidence gate, and two to five models that vote on critical findings.</p>
+
+</li>
+<li class="is-partly">
+<div><h4>6. Sign</h4><p class="small">Part of the app. The public showcase is read only and has no signing.</p><p class="small"><a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/server/README.md">server/README.md</a></p></div>
+<p>Prepares the feedback. It cannot approve.</p>
+<p class="mine"><strong>A named person</strong> signs each changed module, or writes down the risk they accept.</p>
+</li>
+</ol>
+</div>
+</details>
+<details class="fold" id="harness">
+<summary><h3>The harness around the agent</h3><span class="peek">Module rulebooks, Blind roles, Team policy and 3 more</span></summary>
+<div class="fold-body">
+<div class="pillars">
+<div class="pillar"><h4>Before the agent acts</h4>
+<ul>
+<li><strong>Module rulebooks</strong><br>Each module of the bank has written rules the builder must keep. <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/README.md">world-v5/README.md</a></li>
+<li><strong>Blind roles</strong><br>The builder, the test agent and the reviewers never see the answer key. <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/README.md">world-v5/README.md</a></li>
+<li><strong>Team policy</strong><br>Coverage, models per role, a budget cap and areas that stay on local models. <a href="https://github.com/MdNoman1538/pr-world/blob/main/ai-reviewer/MANUAL.md">MANUAL.md</a></li>
+</ul></div>
+<div class="pillar"><h4>After the agent acts</h4>
+<ul>
+<li><strong>Evidence gate</strong> <span class="stops">can stop a change</span><br>No real line, no finding. <a href="https://github.com/MdNoman1538/pr-world/blob/main/ai-reviewer/backend/reviewer/gate.py">gate.py</a></li>
+<li><strong>Validator panel</strong><br>Several models vote on each critical finding. A lost vote lowers it but never deletes it. <a href="https://github.com/MdNoman1538/pr-world/blob/main/ai-reviewer/backend/reviewer/validator.py">validator.py</a></li>
+<li><strong>Sign-off</strong> <span class="stops">can stop a change</span><br>A person signs, and the audit log records it. <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/server/README.md">server/README.md</a></li>
+</ul></div>
+</div>
+</div>
+</details>
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">Python and Starlette, Gemini, SQLite, C# and .NET 8 and 3 more</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>Reviewer</h4>
+<dl><div><dt>Python and Starlette</dt><dd>Runs the agents and serves the app</dd></div><div><dt>Gemini</dt><dd>Default model. OpenAI, Anthropic or local models can take any role</dd></div><div><dt>SQLite</dt><dd>Stores the reviewer's records</dd></div></dl></div>
+<div><h4>Test bank</h4>
+<dl><div><dt>C# and .NET 8</dt><dd>The simulated bank the agents built</dd></div><div><dt>Roslyn</dt><dd>Reads the C# code and draws the map from it</dd></div></dl></div>
+<div><h4>Viewer</h4>
+<dl><div><dt>React and deck.gl</dt><dd>The 2.5D map in the browser</dd></div><div><dt>Vercel</dt><dd>Hosts the finished run as a static site</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+
+<section id="more">
+<h2>More detail</h2>
+<details class="fold" id="pipeline">
+<summary><h3>From ticket to signature</h3><span class="peek">The whole pipeline in one diagram</span></summary>
+<div class="fold-body">
 <figure class="diagram" id="pw-pipeline">
 <div class="diagram-scroll" tabindex="0" aria-label="PR World: how a pull request is built and reviewed (scrolls sideways on small screens)">
 <svg viewBox="0 0 1000 270" style="min-width:860px;max-width:1000px" role="img" aria-labelledby="pw-pipeline-t pw-pipeline-d" xmlns="http://www.w3.org/2000/svg">
@@ -69,9 +166,11 @@
 </div>
 <figcaption>The bug planter runs only in test runs, with a hidden answer key, so the reviewer itself can be measured. It is not part of the review process.</figcaption>
 </figure>
-<p>Each pull request is reviewed on a 2.5D map of the code. The changed module is highlighted, everything it affects is marked, and the reviewer can zoom from the whole bank down to one line, with a plain-language note on what the change means for customers.</p>
-
-<h2>Eight rules, locked in code</h2>
+</div>
+</details>
+<details class="fold" id="rules">
+<summary><h3>Eight rules, locked in code</h3><span class="peek">No evidence, no finding</span></summary>
+<div class="fold-body">
 <ul>
 <li>No evidence, no finding.</li>
 <li>The AI can only raise risk, never lower it.</li>
@@ -83,10 +182,12 @@
 <li>The server enforces access and logs it in a hash-chained audit log.</li>
 </ul>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/README.md"><code>README.md</code></a></p>
-
-<h2>The test bank</h2>
-<p>To test the reviewer on realistic work, AI agents built Nordbank, a simulated bank in C# and .NET, over 12 pull requests. The platform team's seed covers authentication, accounts, the ledger, audit and notifications, with one rulebook per module. Money moves only through a multi-currency ledger, and personal data is marked and kept out of the audit trail.</p>
-<div class="table-scroll">
+</div>
+</details>
+<details class="fold" id="bank">
+<summary><h3>The 12 pull requests</h3><span class="peek">KYC, payments, loans and more</span></summary>
+<div class="fold-body">
+<div class="table-scroll" tabindex="0" role="region" aria-label="The 12 pull requests">
 <table>
 <thead><tr><th scope="col">Pull request</th><th scope="col">Type</th><th scope="col">What it does</th></tr></thead>
 <tbody>
@@ -105,22 +206,23 @@
 </tbody>
 </table>
 </div>
-<p>Hidden defects were planted in eight of the pull requests. PR-3, PR-6, PR-9 and PR-11 are clean on purpose, to measure false alarms.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/README.md"><code>world-v5/README.md</code></a></p>
-
-<h2>What a team can configure</h2>
-<ul>
-<li>Review coverage is Full, Essential or Custom per risk tier. A check that is switched off shows as "Not checked", never as passed.</li>
-<li>Each reviewer role can use its own model, with a budget cap and areas that stay on local models only.</li>
-<li>People see the changes and their impact, but open a module's code only with access. Access requests, sign-offs and merge rules all go into the audit log.</li>
-</ul>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/ai-reviewer/MANUAL.md"><code>ai-reviewer/MANUAL.md</code></a></p>
-
+<p>PR-2, PR-7 and PR-12 each had one planted bug. The other nine had none.</p>
+<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/pr-world/blob/main/world-v5/plan/answer_key.yaml"><code>answer_key.yaml</code></a></p>
+</div>
+</details>
+</section>
+<section id="limits">
 <h2>Limits</h2>
 <ul>
-<li>All agents use the same Gemini model unless configured otherwise, and the app warns when reviewer roles share one model.</li>
+<li>Seven of the nine pull requests without a planted bug also got a critical finding. Whether each one is right is for a person to judge.</li>
+<li>All agents use the same Gemini model unless configured otherwise. The app warns when reviewer roles share one model.</li>
 <li>Calibration on 12 pull requests shows the method, not a result. The confidence number is labeled uncalibrated.</li>
 </ul>
+</section>
+<nav class="next" aria-label="Other projects">
+<a href="/projects/arctic-tigers.html">Previous: Oulun Arctic Tigers</a>
+<a href="/projects/project-viewer.html">Next: projectViewer</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

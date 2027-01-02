@@ -3,17 +3,12 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, layout } from '../src/layout.mjs';
-import aiBuildPlaybook from '../src/pages/ai-build-playbook.mjs';
 import experience from '../src/pages/experience.mjs';
-import farmai from '../src/pages/farmai.mjs';
 import home from '../src/pages/home.mjs';
 import howIWork from '../src/pages/how-i-work.mjs';
-import learningSite from '../src/pages/learning-site.mjs';
 import notFound from '../src/pages/not-found.mjs';
-import prWorld from '../src/pages/pr-world.mjs';
-import projectViewer from '../src/pages/project-viewer.mjs';
 import projects from '../src/pages/projects.mjs';
-import roadRisk from '../src/pages/road-risk.mjs';
+import { projectPages } from '../src/projects/index.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -21,12 +16,7 @@ export const pages = [
   home,
   howIWork,
   projects,
-  projectViewer,
-  roadRisk,
-  prWorld,
-  learningSite,
-  aiBuildPlaybook,
-  farmai,
+  ...projectPages,
   experience,
   notFound,
 ];

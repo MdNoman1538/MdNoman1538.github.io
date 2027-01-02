@@ -1,6 +1,6 @@
 # mdnoman1538.github.io
 
-My portfolio: how I build software with AI agents, how I keep that work trustworthy, and the projects that show it.
+My portfolio: the projects, with real screenshots and links, and how each one was built with AI agents.
 
 Live at **https://mdnoman1538.github.io/**
 
@@ -26,10 +26,12 @@ python3 -m http.server 8000   # preview at http://localhost:8000
 | Path | What it holds |
 |---|---|
 | `src/layout.mjs` | Page frame, navigation, footer, and the helper that links claims to evidence |
-| `src/content.mjs` | Content shown on more than one page, written once: the six stages and the project cards |
+| `src/projects/` | One file per project: screenshots, links, build steps, harness and tech. `render.mjs` shows them on Home, on Projects and on the project's page |
+| `src/content.mjs` | The six stages, shown on more than one page |
 | `src/diagram.mjs` | A small SVG diagram builder: boxes and arrows written as data |
 | `src/pages/` | One file per page |
-| `assets/` | The stylesheet and the Schibsted Grotesk font |
+| `assets/` | The stylesheet, the Schibsted Grotesk font and the screenshots |
+| `scripts/shots.py` | Turns full-size captures into the web images. Run by hand, never in CI |
 | `docs/` | Decision records (ADRs) and the devlog |
 | `CLAUDE.md` | Rules for AI agents working on this site |
 

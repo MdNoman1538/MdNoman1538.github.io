@@ -11,6 +11,8 @@
 <meta property="og:title" content="projectViewer | Md Abdullah Al Noman">
 <meta property="og:description" content="A live, explorable map of a Python codebase that shows what every change touches, with a Claude Code plugin that records what the agent does.">
 <meta property="og:url" content="https://mdnoman1538.github.io/projects/project-viewer.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/project-viewer/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,30 +22,120 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html">How I build</a></li><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/" aria-current="page">Projects</a></li><li><a href="/how-i-work.html">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <p class="crumbs"><a href="/projects/">Projects</a></p>
 <h1>projectViewer</h1>
-<p class="lead">A live, explorable map of a Python codebase that shows what every change touches, whether I wrote the code or an AI agent did.</p>
-<dl class="facts">
-<dt>Built</dt><dd>November 2026, version 0.2.0</dd>
-<dt>Stack</dt><dd>Python 3.12, React, deck.gl, Vite, uv</dd>
-<dt>Scope</dt><dd>Python projects for now. Other languages are planned.</dd>
-<dt>Code</dt><dd><a href="https://github.com/MdNoman1538/projectViewer">github.com/MdNoman1538/projectViewer</a></dd>
-<dt>Demo</dt><dd><a href="https://projectviewer-demo.vercel.app/">A read-only snapshot</a> of Road Risk, projectViewer itself and a sample project</dd>
-<dt>Hosting</dt><dd>The tool runs on your own machine. The demo is a static export (<a href="https://github.com/MdNoman1538/projectViewer/blob/main/src/projectviewer/export.py"><code>export.py</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/demo/README.md"><code>demo/</code></a>) served by Vercel</dd>
-</dl>
+<p class="lead">A text diff shows what changed. projectViewer also shows what the change affects, whether I wrote the code or an agent did.</p>
+<p class="actions"><a class="button" href="https://projectviewer-demo.vercel.app/">Try the demo</a>
+<a class="button secondary" href="https://github.com/MdNoman1538/projectViewer">Code on GitHub</a>
+</p>
+<figure class="shot"><a href="/assets/shots/project-viewer/main-2160.webp"><img src="/assets/shots/project-viewer/main-1440.webp" srcset="/assets/shots/project-viewer/main-720.webp 720w, /assets/shots/project-viewer/main-1440.webp 1440w, /assets/shots/project-viewer/main-2160.webp 2160w" sizes="(min-width: 70rem) 66rem, calc(100vw - 2.5rem)" width="1440" height="900" fetchpriority="high" decoding="async" alt="Map of the projectViewer code with changed files in red, affected files in orange, and the diff beside it"></a><figcaption>A recorded Claude Code session, replayed: the agent edits cli.py, and the map shows what depends on it.</figcaption></figure>
 
+<section id="what" class="split">
+<div>
 <h2>What it does</h2>
 <ul>
-<li>Shows the architecture: folders as blocks, one level at a time, sized by how many functions they hold, with the calls, API endpoints, database tables and tests that link them.</li>
-<li>Shows the impact of a change, for uncommitted work or any commit: what changed in red, what moved in purple, and what it affects in orange. A text diff only shows the red part.</li>
-<li>Shows the reason: a Changes: section in the commit message puts a note on each changed function.</li>
-<li>Follows the AI: with the Claude Code plugin installed, a live feed shows every file the agent edits, and the map flies to it.</li>
+<li><strong>Architecture:</strong> folders as blocks, one level at a time, with the calls, endpoints, tables and tests that link them.</li>
+<li><strong>Impact:</strong> what changed in red, what moved in purple, what it affects in orange.</li>
+<li><strong>Reason:</strong> notes in the commit message appear on each changed function.</li>
+<li><strong>Live view:</strong> with the Claude Code plugin, the map flies to every file the agent edits.</li>
 </ul>
+</div>
+<dl class="glance side">
+<div><dt>Built</dt><dd>November 2026, version 0.2.0</dd></div>
+<div><dt>Scope</dt><dd>Python projects for now</dd></div>
+<div><dt>Runs</dt><dd>On your own machine. The demo is a read-only snapshot.</dd></div>
+</dl>
+</section>
+<div class="shots">
+<figure class="shot"><a href="/assets/shots/project-viewer/test-2160.webp"><img src="/assets/shots/project-viewer/test-1440.webp" srcset="/assets/shots/project-viewer/test-720.webp 720w, /assets/shots/project-viewer/test-1440.webp 1440w, /assets/shots/project-viewer/test-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="Map of the test files with one changed test file and its diff"></a><figcaption>The same session a few seconds earlier. The agent wrote the test first.</figcaption></figure>
+<figure class="shot"><a href="/assets/shots/project-viewer/map-2160.webp"><img src="/assets/shots/project-viewer/map-1440.webp" srcset="/assets/shots/project-viewer/map-720.webp 720w, /assets/shots/project-viewer/map-1440.webp 1440w, /assets/shots/project-viewer/map-2160.webp 2160w" sizes="(min-width: 70rem) 33rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)" width="1440" height="900" loading="lazy" decoding="async" alt="Map of the road risk project with its folders and the links between them"></a><figcaption>My road risk project on the map.</figcaption></figure>
+</div>
 
+<section id="built">
+<h2>How this one was built</h2>
+<p>Tests came first, then a check by hand on a real project. I used it, and had the viewer redesigned.</p>
+<details class="fold" id="playbook" open>
+<summary><h3>Its AI playbook</h3><span class="peek">7 steps, from design to demo</span></summary>
+<div class="fold-body">
+<ol class="steps">
+<li class="is-done">
+<div><h4>1. Start from a prototype</h4><p class="small"><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/devlog/2026-11-21-python-cartographer.md">devlog, 21 Nov</a></p></div>
+<p>Read the PR World code and wrote the first decision records. The map stayed, the simulation and the AI reviewer went.</p>
+
+</li>
+<li class="is-done">
+<div><h4>2. Tests as the specification</h4></div>
+<p>Wrote 19 behavior tests, then the code.</p>
+
+</li>
+<li class="is-done">
+<div><h4>3. Check on a real project</h4></div>
+<p>Found 12 of 13 known links. The missing kind got a failing test, then a fix: 13 of 13.</p>
+
+</li>
+<li class="is-done">
+<div><h4>4. Redesign after use</h4><p class="small"><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0006-folder-levels-sized-by-functions.md">ADR-0006</a></p></div>
+<p>Rebuilt the viewer to open one folder level at a time.</p>
+<p class="mine"><strong>I decided</strong> The first version showed everything at once. I found it clumsy and asked for real folders.</p>
+</li>
+<li class="is-done">
+<div><h4>5. Review the change view</h4></div>
+<p>A code review found six real issues. Each got a failing test, then a fix.</p>
+
+</li>
+<li class="is-done">
+<div><h4>6. Make it ready for agents</h4><p class="small"><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/devlog/2026-11-23-agent-ready.md">devlog, 23 Nov</a></p></div>
+<p>Added the plugin, a one-command setup and a doctor command.</p>
+
+</li>
+<li class="is-done">
+<div><h4>7. Publish a demo</h4><p class="small"><a href="https://github.com/MdNoman1538/projectViewer/tree/main/demo">demo/</a></p></div>
+<p>Exported the real server's answers as static files.</p>
+<p class="mine"><strong>I decided</strong> Which of my public repositories it may show.</p>
+</li>
+</ol>
+</div>
+</details>
+<details class="fold" id="harness">
+<summary><h3>The harness around the agent</h3><span class="peek">CLAUDE.md, Project memory, Skills and 4 more</span></summary>
+<div class="fold-body">
+<div class="pillars">
+<div class="pillar"><h4>Before the agent acts</h4>
+<ul>
+<li><strong>CLAUDE.md</strong><br>Design rules such as "recording is deterministic, never an LLM". <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Project memory</strong><br>Roadmap, status, eight decision records and a devlog. <a href="https://github.com/MdNoman1538/projectViewer/tree/main/docs">docs/</a></li>
+<li><strong>Skills</strong><br>The plugin tells Claude to check what a change affects before it finishes. <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin/skills">plugin/skills/</a></li>
+</ul></div>
+<div class="pillar"><h4>After the agent acts</h4>
+<ul>
+<li><strong>Hook</strong><br>Puts each edit on the map. It can never slow down or block the agent. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/plugin/hooks/hooks.json">hooks.json</a></li>
+<li><strong>Pre-commit</strong> <span class="stops">can stop a change</span><br>Lint, format, lock file, no keys, no commits to main. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.pre-commit-config.yaml">.pre-commit-config.yaml</a></li>
+<li><strong>CI</strong> <span class="stops">can stop a change</span><br>Tests, and a check that the shipped viewer matches its source. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml">ci.yml</a></li>
+<li><strong>My review</strong> <span class="stops">can stop a change</span><br>I read the whole diff before a merge. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/pull_request_template.md">pull_request_template.md</a></li>
+</ul></div>
+</div>
+</div>
+</details>
+<details class="fold" id="tech">
+<summary><h3>Tech and what it does here</h3><span class="peek">Python 3.12, Git, uv, React and 5 more</span></summary>
+<div class="fold-body">
+<div class="tech">
+<div><h4>Analysis</h4>
+<dl><div><dt>Python 3.12</dt><dd>Reads the code in two passes, cached per file</dd></div><div><dt>Git</dt><dd>Source of every change set</dd></div><div><dt>uv</dt><dd>Locked dependencies, and one-command install</dd></div></dl></div>
+<div><h4>Viewer</h4>
+<dl><div><dt>React</dt><dd>Panels, search and controls</dd></div><div><dt>deck.gl</dt><dd>Draws the 2.5D map</dd></div><div><dt>Vite</dt><dd>Builds the viewer into the Python package</dd></div></dl></div>
+<div><h4>Agent and delivery</h4>
+<dl><div><dt>Claude Code plugin</dt><dd>Two skills and a hook</dd></div><div><dt>GitHub Actions</dt><dd>Lint, tests and the viewer check</dd></div><div><dt>Vercel</dt><dd>Hosts the demo</dd></div></dl></div>
+</div>
+</div>
+</details>
+</section>
+
+<section id="architecture">
 <h2>Architecture</h2>
 <figure class="diagram" id="pv-architecture">
 <div class="diagram-scroll" tabindex="0" aria-label="projectViewer architecture (scrolls sideways on small screens)">
@@ -72,12 +164,12 @@
 </div>
 <figcaption>Recording is deterministic: events come from git, a file watcher and Claude Code hooks, never from an LLM. Every link in the world carries a certainty: proven, inferred or pattern.</figcaption>
 </figure>
-
-<h2>Built for work with an AI agent</h2>
-<p>The Claude Code plugin adds two skills and a hook. The setup skill installs and checks projectViewer in a project, asking before it installs anything. The usage skill makes the agent check which code a change affects before it finishes, and write commit messages with Changes: notes. The hook reports edits, prompts and stops to the local viewer. It prints nothing and always succeeds, so it can never slow down or block the agent.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin"><code>plugin/</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CLAUDE.md"><code>CLAUDE.md</code></a></p>
-
-<h2>Decisions</h2>
+</section>
+<section id="more">
+<h2>More detail</h2>
+<details class="fold" id="decisions">
+<summary><h3>Decisions</h3><span class="peek">8 decision records</span></summary>
+<div class="fold-body">
 <ol>
 <li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0001-local-subscription-service.md">A local background service that projects subscribe to; recording is deterministic</a></li>
 <li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0002-world-format.md">A language-neutral world format with honest link certainty</a></li>
@@ -88,8 +180,11 @@
 <li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0007-merge-commits-keep-change-notes.md">Merge commits, so per-commit change notes survive</a></li>
 <li><a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/decisions/0008-agent-ready-distribution.md">Agent-ready distribution: a Claude Code plugin, one-command setup, a packaged viewer</a></li>
 </ol>
-
-<h2>Measurements</h2>
+</div>
+</details>
+<details class="fold" id="measurements">
+<summary><h3>Measurements</h3><span class="peek">pandas, 1,440 files, mapped in 4.3 s</span></summary>
+<div class="fold-body">
 <p>Timings from an Apple M3 (8 cores) with Python 3.12, best of several runs.</p>
 <div class="table-scroll">
 <table>
@@ -106,17 +201,20 @@
 </div>
 <p>On a real private project checked by hand, it found 13 of 13 known links, each with a sensible certainty label.</p>
 <p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/docs/project-status.md"><code>project-status.md</code></a></p>
-
-<h2>How it was built</h2>
-<p>36 commits in two days, merged through seven pull requests, each with green CI. Eight ADRs, a devlog, 74 Python tests and 18 viewer tests. CI checks lint, formatting, the lock file, the tests, and that the viewer bundled into the Python package matches its source.</p>
-<p class="evidence">Evidence: <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml"><code>ci.yml</code></a>, <a href="https://github.com/MdNoman1538/projectViewer/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></p>
-
+</div>
+</details>
+</section>
+<section id="limits">
 <h2>Limits</h2>
 <ul>
-<li>Only Python is analyzed. Projects in other languages get live changes and the activity feed, but an almost empty map.</li>
-<li>The full pandas map is 31 MB of JSON, too much for the browser at once. Compressed transport and on-demand loading are planned.</li>
-<li>Linking re-runs over the whole project, about 0.9 s on pandas. Keeping facts in memory in a background service is planned.</li>
+<li>Only Python is analyzed. Other languages get live changes, but an almost empty map.</li>
+<li>The full pandas map is 31 MB of JSON, too much for the browser at once. On-demand loading is planned.</li>
 </ul>
+</section>
+<nav class="next" aria-label="Other projects">
+<a href="/projects/pr-world.html">Previous: PR World</a>
+<a href="/projects/road-risk.html">Next: Finland Road Risk Intelligence</a>
+</nav>
 </main>
 <footer class="site-footer">
 <div class="wrap footer-inner">

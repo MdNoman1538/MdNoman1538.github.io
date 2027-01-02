@@ -11,6 +11,8 @@
 <meta property="og:title" content="How I build | Md Abdullah Al Noman">
 <meta property="og:description" content="The method I build software with: six stages from one prompt to a staged rollout, and the controls for quality, governance, safety and security, with links to where each can be checked.">
 <meta property="og:url" content="https://mdnoman1538.github.io/how-i-work.html">
+<meta property="og:image" content="https://mdnoman1538.github.io/assets/shots/arctic-tigers/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -20,14 +22,14 @@
 <header class="site-header">
 <div class="wrap header-inner">
 <a class="site-name" href="/">Md Abdullah Al Noman</a>
-<nav aria-label="Main"><ul><li><a href="/how-i-work.html" aria-current="page">How I build</a></li><li><a href="/projects/">Projects</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="/projects/">Projects</a></li><li><a href="/how-i-work.html" aria-current="page">How I build</a></li><li><a href="/experience.html">Experience</a></li></ul></nav>
 </div>
 </header>
 <main id="main" class="wrap">
 <div class="with-toc">
 <nav class="toc" aria-label="On this page">
 <p>On this page</p>
-<ul><li><a href="#stages">Six stages</a></li><li><a href="#feature">One feature, start to finish</a></li><li><a href="#quality">Quality</a></li><li><a href="#governance">Governance</a></li><li><a href="#safety">Safety</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li></ul>
+<ul><li><a href="#stages">Six stages</a></li><li><a href="#feature">One feature, start to finish</a></li><li><a href="#harness">The harness</a></li><li><a href="#quality">Quality</a></li><li><a href="#governance">Governance</a></li><li><a href="#safety">Safety</a></li><li><a href="#security">Security</a></li><li><a href="#limits">Limits</a></li></ul>
 </nav>
 <div>
 <h1>How I build</h1>
@@ -39,48 +41,42 @@
 <ol class="stages detail">
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 1</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-1">Inception</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-1">1. Inception</a></h3>
 <p>One prompt becomes a settled design, through questions, drafts and owner decisions.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>Answers to the AI's questions</li><li>Each assumption: accept or reject</li><li>Scope and technology, on every pass</li><li>Sign-off at the exit gate</li></ul></div>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 2</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2">Requirements and backlog</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-2">2. Requirements and backlog</a></h3>
 <p>The design becomes numbered, testable requirements, then issues, tasks and phases.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>Priority of each requirement</li><li>What the first release holds</li><li>Order of the phases</li><li>Sign-off at the exit gate</li></ul></div>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 3</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">Build setup</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">3. Build setup</a></h3>
 <p>The rules, the agent team, the risk classes and the automated gates are fixed before any product code.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>What blocks a merge</li><li>What counts as critical</li><li>Budget, pace and models</li><li>Sign-off at the exit gate</li></ul></div>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 4</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">Build loop</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">4. Build loop</a></h3>
 <p>Each issue goes through design, tests, code, independent reviews, fixes and merge.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>Answers to open questions</li><li>Pace and other levers, at any time</li><li>Changes to scope or rules</li><li>Sign-off at the exit gate</li></ul></div>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 5</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5">Release</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-5">5. Release</a></h3>
 <p>The whole product is tested to break it and used by a person. The owner decides on evidence.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>Whether the product is accepted</li><li>What security coverage is measured against</li><li>Go or no-go</li><li>Sign-off at the exit gate</li></ul></div>
 </li>
 <li class="stage">
 <div class="stage-body">
-<p class="eyebrow">Stage 6</p>
-<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6">Deployment</a></h3>
+<h3><a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-6">6. Deployment</a></h3>
 <p>The approved release reaches users one group at a time, and is watched in use.</p>
 </div>
 <div class="decides"><p>Owner decides</p><ul><li>The rollout plan</li><li>Each widening to a new group</li><li>Hold, or go back</li><li>Whether the release is accepted</li></ul></div>
@@ -130,6 +126,28 @@
 </table>
 </div>
 <p>No agent reviews its own work. The implementer writes the tests and the code. A code reviewer and a requirements verifier read every change. For screens, a blind reviewer sees only the requirement and the running feature, never the code.</p>
+<p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
+</section>
+
+<section id="harness">
+<h2>The harness</h2>
+<p>A coding agent is a model and everything around it: the instructions it reads, the tools it can use and the checks its work has to pass. The part around the model is called the harness, and building it is called harness engineering. When agents write the code, this is a large part of my engineering work.</p>
+<p>The harness works at two moments. Some parts steer the agent before it acts, and others check the result afterwards. I take that split from <a href="https://martinfowler.com/articles/harness-engineering.html">Birgitta Böckeler's article on harness engineering</a>. These are the parts I use:</p>
+<p><strong>Before the agent acts</strong></p>
+<ul>
+<li><strong>Written rules:</strong> The agent reads CLAUDE.md first: the design rules, the workflow and what it must ask me about. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/blob/main/CLAUDE.md">CLAUDE.md</a></li>
+<li><strong>Project memory:</strong> The roadmap, the status file, the decision records and the devlog tell a new session where the work stands. <a href="https://github.com/MdNoman1538/Finland-Road-Risk-Intelligence/tree/main/docs">docs/</a></li>
+<li><strong>Roles and procedures:</strong> Each agent on the build team has a model, an effort level and a written procedure for its role. <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3">playbook, stage 3</a></li>
+<li><strong>Skills:</strong> The projectViewer plugin gives Claude Code step-by-step instructions for setting the tool up and using it. <a href="https://github.com/MdNoman1538/projectViewer/tree/main/plugin/skills">plugin/skills/</a></li>
+</ul>
+<p><strong>After the agent acts</strong></p>
+<ul>
+<li><strong>Hooks:</strong> Claude Code hooks put each of the agent's edits on the map of the code as it happens. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/plugin/hooks/hooks.json">hooks.json</a></li>
+<li><strong>Automated checks:</strong> Pre-commit hooks, tests and CI give the same answer every time and need no model. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/workflows/ci.yml">ci.yml</a></li>
+<li><strong>Review agents:</strong> Agents that did not write the change check the code and the requirements. <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4">playbook, stage 4</a></li>
+<li><strong>Final approval:</strong> I read the whole diff before anything is merged. <a href="https://github.com/MdNoman1538/projectViewer/blob/main/.github/pull_request_template.md">pull_request_template.md</a></li>
+</ul>
+<p>In the playbook the harness is built in stage 3, before any product code. Every automated gate has to be seen refusing a bad change before it is trusted. In stage 4 the harness learns from the work: when reviews raise the same kind of finding twice, it goes on a list that every implementer reads, and later into the written procedure for that role.</p>
 <p class="evidence">Evidence: <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-3"><code>playbook, stage 3</code></a>, <a href="https://mdnoman1538.github.io/FDD_ARCHITECTURE/#stage-4"><code>playbook, stage 4</code></a></p>
 </section>
 

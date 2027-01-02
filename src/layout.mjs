@@ -19,18 +19,20 @@ export const REPO = {
 // Live, hosted versions. null = not confirmed yet: the link is left out, never guessed.
 export const LIVE = {
   ls: 'https://mdnoman1538.github.io/ai-driven-development-learning/',
-  rrDashboard: null, // Streamlit Community Cloud
+  rrDashboard: 'https://finland-road-risk-dashboard.onrender.com/', // Render, render.yaml; sleeps when idle
   rrApi: null, // Vercel, deploy/vercel; link to /docs
   pw: 'https://pr-world-showcase.vercel.app/', // Vercel, showcase/ (the finished 12-PR run, read-only)
   pv: 'https://projectviewer-demo.vercel.app/', // Vercel, demo/ (read-only snapshot)
   pb: 'https://mdnoman1538.github.io/FDD_ARCHITECTURE/', // GitHub Pages, index.html
+  at: 'https://oulunarctictigers.com/', // the club's own server; the repository is private
 };
+
+// Where the site takes the term "harness engineering" from (Birgitta Böckeler, April 2026).
+export const HARNESS_ARTICLE = 'https://martinfowler.com/articles/harness-engineering.html';
 
 // A stage of the playbook, by number. The playbook opens the stage named in the address.
 export const stage = (n) => `${LIVE.pb}#stage-${n}`;
 
-// " · <a>label</a>" when the live link exists, else nothing.
-export const live = (href, label = 'Live demo') => (href ? ` · <a href="${href}">${label}</a>` : '');
 
 // Link to a file on a project's main branch.
 export const file = (repo, path) => `${REPO[repo]}/blob/main/${path}`;
@@ -46,12 +48,12 @@ export function evidence(...items) {
 }
 
 const NAV = [
-  { href: '/how-i-work.html', label: 'How I build' },
   { href: '/projects/', label: 'Projects' },
+  { href: '/how-i-work.html', label: 'How I build' },
   { href: '/experience.html', label: 'Experience' },
 ];
 
-export function layout({ path, title, description, body }) {
+export function layout({ path, title, description, body, image }) {
   const section = path.startsWith('/projects/') ? '/projects/' : path;
   const nav = NAV.map(
     (n) => `<li><a href="${n.href}"${n.href === section ? ' aria-current="page"' : ''}>${n.label}</a></li>`,
@@ -69,6 +71,8 @@ export function layout({ path, title, description, body }) {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${SITE.url}${path}">
+<meta property="og:image" content="${SITE.url}${image || '/assets/shots/arctic-tigers/og.jpg'}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
